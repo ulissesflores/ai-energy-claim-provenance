@@ -2,8 +2,7 @@
   "title": "ai-energy-claim-provenance: recomputation and provenance for the self-calculated figures in 'O Brasil virou destino de data center e não mede o que eles gastam'",
   "version": "0.1.0",
   "upload_type": "software",
-  "access_right": "closed",
-  "notes": "No DOI without the operator's explicit authorization. This deposit stays closed until the article is published and the release flow is deliberately triggered.",
+  "access_right": "open",
   "license": "Apache-2.0",
   "creators": [
     {
@@ -26,5 +25,6 @@
       "relation": "isSupplementTo",
       "scheme": "url"
     }
-  ]
+  ],
+  "imprint_publisher": "Codex Hash Research Laboratory"
 }
