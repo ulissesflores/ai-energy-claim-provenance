@@ -12,13 +12,20 @@ This product includes data published by the U.S. Energy Information
 Administration (data/eia_retail_price_residential_us.json), a work of the United
 States government in the public domain.
 
-No part of the following sources is redistributed here. Only the individual
-figures cited by the article, and values derived from them, are recorded:
+The following sources are not redistributed as documents. What this repository
+stores from each is a set of transcribed figures and short anchor sentences, kept
+to let a reader check the derivation; the rights in each document stay with its
+publisher, and this repository's licences do not extend to that material:
 
-  - Deng et al., "The Language-Energy Divide", arXiv:2606.21869v1. The authors'
-    companion dataset is licensed CC BY-NC-SA 4.0 and is deliberately absent.
-  - Microsoft, 2026 Environmental Data Fact Sheet.
-  - PJM Interconnection, Base Residual Auction reports.
+  - Deng et al., "The Language-Energy Divide", arXiv:2606.21869v1: five rows of
+    Table 5 (energy, tokens, accuracy, rank) and the ratio printed in Table 1.
+    The authors' companion dataset is licensed CC BY-NC-SA 4.0 and the paper
+    text is not included; both are deliberately absent.
+  - Microsoft, 2026 Environmental Data Fact Sheet: the 29 location rows of
+    Table 15 and three totals of Table 13, transcribed as figures with their
+    place names.
+  - PJM Interconnection, Base Residual Auction reports: the five clearing prices
+    and one short sentence per report that anchors each price.
 
 Run `python fetch_sources.py` to download each primary source from its publisher
 and re-derive the frozen evidence from it.
