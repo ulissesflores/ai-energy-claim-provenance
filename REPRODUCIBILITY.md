@@ -19,8 +19,7 @@ A publisher can move a report, revise a table or take a page down. When that
 happens the derivation stays valid and Track 2 goes red - which is the correct
 signal, not a bug. Every entry in `data/SOURCES.json` records the SHA-256 of the
 file as retrieved, except the live GitHub directory listing of NVIDIA systems
-(`"sha256": null`), so drift is visible rather than silent. Drift is *reported*;
-it does not by itself fail Track 2, which fails when a re-derived value differs.
+(`"sha256": null`, with the digest of the frozen copy in `frozen_file_sha256`), so drift is visible rather than silent. An unexpected change of a digest fails Track 2, and so does a re-derived value that differs; only a source marked `drift_expected` is reported without failing.
 
 ## Track 1 - offline replication
 
@@ -31,11 +30,7 @@ pip install -r requirements.txt
 python run_all.py
 ```
 
-`run_all.py` derives every number into `output/results.json`, runs the test
-suite against the values published in the article, and only then rebuilds the
-provenance seal. Because it rewrites `output/results.json` and the seal itself,
-run the read-only check first, then the pipeline; the CI workflow does the same
-and fails on any change of `output/`:
+`run_all.py` starts by verifying the committed seal and stops, writing nothing, if a sealed file changed. It then derives every number, refuses them if they differ from the committed `output/results.json`, runs the test suite against the values published in the article, and rebuilds the provenance seal (to the same hash, since nothing changed). A new version that changes the evidence is the one case for `python run_all.py --reseal`, which skips the first two checks and rewrites `output/results.json` and the seal. The CI workflow verifies first and fails on any change of `output/`:
 
 ```bash
 python make_provenance.py --verify
@@ -45,7 +40,7 @@ python run_all.py
 Expected tail of the second command:
 
 ```text
-85 passed
+107 passed
 provenance written: <chain_hash>
 ```
 
@@ -59,25 +54,20 @@ Needs network access and `pdftotext` (Poppler) for the six PDF sources (the
 Deng preprint, the Microsoft fact sheet and four PJM reports). It downloads
 every entry of `data/SOURCES.json`, reports digest drift, re-parses each
 document with the parsers in `code/parsers.py` and compares the result against
-the frozen evidence. Downloads land in `sources/`, which is gitignored; unless
-`--keep` is passed the whole `sources/` folder is deleted at the end, including
-files that were already there, so keep nothing in it.
+the frozen evidence. Downloads land in a temporary folder that is deleted at the end; with `--keep` they land in `sources/` (gitignored) instead, replacing files of the same name. Nothing that already exists in `sources/` is removed.
 
 What it compares: the MLPerf ledger rows, the NVIDIA system directory names, the
 Deng Table 5 rows and ranks, the Microsoft Table 15 rows, the PJM clearing
 prices and the EIA series. What it does **not** compare: the Deng Table 1 ratio,
 the Microsoft Table 13 totals and the country assignment of locations, the PJM
 cap flags, and the `power/` and `ranging/` sub-directories of the `_MaxQ`
-evidence. Its closing line says every frozen figure was re-derived; read it with
-this list.
+evidence. Its closing line lists them.
 
 Two sources drift by design and are marked `drift_expected` in the registry:
 
-- **EIA** appends a month at a time, so its digest changes; the check requires
-  every already-frozen month to still be present with the same value.
+- **EIA** appends a month at a time, so its digest changes; the check requires every already-frozen month to still be present, lists the months the EIA has revised since the series was frozen and prints the effect on the 2020 to 2025 variation. A revision does not fail the run; a vanished month does.
 - **The GitHub API listing** of NVIDIA result directories has no stable digest;
-  the check requires the listing to equal the frozen one, which keeps `_MaxQ`
-  only in v4.0 and v4.1. Only the v4.1 H200 entry has its `power/` and `ranging/`
+  the check requires the listing to equal the frozen one, which keeps `_MaxQ` only in v4.0 and v4.1; the registry records the digest of the frozen copy so a silent edit of it is caught by a test. Only the v4.1 H200 entry has its `power/` and `ranging/`
   sub-folders frozen; the listing also contains a log and a CSV file next to the
   system directories.
 

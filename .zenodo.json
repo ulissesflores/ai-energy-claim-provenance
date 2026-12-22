@@ -1,8 +1,9 @@
 {
   "title": "ai-energy-claim-provenance: recomputation and provenance for the self-calculated figures in 'O Brasil virou destino de data center e não mede o que eles gastam'",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "upload_type": "software",
-  "access_right": "open",
+  "access_right": "closed",
+  "description": "Companion repository for the article 'O Brasil virou destino de data center e não mede o que eles gastam': the five sets of numbers the article calculates itself (the Deng et al. language-energy divide, five PJM capacity auctions, the US residential electricity price, Microsoft per-location datacenter electricity against its regional total, and the MLPerf Inference power flag), recomputed from their primary sources, locked by tests and sealed by one SHA-256 chain.",
   "license": "Apache-2.0",
   "creators": [
     {

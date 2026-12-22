@@ -20,6 +20,7 @@ from typing import Any
 from loaders import load
 
 FILE = "eia_retail_price_residential_us.json"
+MONTHS_PER_YEAR = 12
 
 
 def monthly_series() -> dict[str, float]:
@@ -52,11 +53,12 @@ def annual_mean(series: dict[str, float], year: int) -> float:
     Raises
     ------
     ValueError
-        If the year has no months in the series.
+        If the series does not hold all twelve months of the year: a mean over part of a
+        year is not the annual mean the article states.
     """
     values = [v for k, v in series.items() if k.startswith(f"{year}-")]
-    if not values:
-        raise ValueError(f"no months for {year}")
+    if len(values) != MONTHS_PER_YEAR:
+        raise ValueError(f"{year} has {len(values)} of {MONTHS_PER_YEAR} months in the series")
     return sum(values) / len(values)
 
 

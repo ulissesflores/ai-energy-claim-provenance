@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import eia
+import pytest
 
 RESULT = eia.compute()
 
@@ -28,3 +29,11 @@ def test_the_published_18_percent_since_chatgpt() -> None:
     """The article publishes about 18 percent since November 2022."""
     assert RESULT["price_2022_11_cents_kwh"] == 15.55
     assert round(RESULT["pct_change_since_chatgpt_launch"]) == 18
+
+
+def test_an_annual_mean_needs_the_twelve_months() -> None:
+    """2026 holds six months: its "mean" is not an annual mean and must be refused."""
+    series = eia.monthly_series()
+    assert sum(1 for k in series if k.startswith("2026-")) == 6
+    with pytest.raises(ValueError, match="2026 has 6 of 12 months"):
+        eia.annual_mean(series, 2026)

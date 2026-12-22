@@ -3,10 +3,13 @@
 ``run_all.py`` is offline and trusts ``data/``. This script does the opposite:
 it downloads every primary source listed in ``data/SOURCES.json``, reports
 digest drift, re-parses each document and compares the result against the frozen
-evidence. A green run means the frozen files are still what the publishers say.
+evidence. A green run means every value it re-derives still matches the frozen evidence;
+sources marked as drifting by design (EIA) are reported, with their revisions, not failed.
 
 Needs network access, and ``pdftotext`` (Poppler) for the five PDF sources.
-Downloads land in ``sources/``, which is gitignored.
+Downloads land in a temporary directory that is deleted at the end; ``--keep`` puts them in
+``sources/`` (gitignored) instead, replacing files of the same name. Nothing else that already
+exists in ``sources/`` is ever removed.
 """
 
 from __future__ import annotations
@@ -17,6 +20,7 @@ import json
 import shutil
 import subprocess
 import sys
+import tempfile
 import urllib.request
 from pathlib import Path
 from typing import Any
@@ -28,9 +32,11 @@ import parsers  # noqa: E402
 
 DATA = ROOT / "data"
 SOURCES = ROOT / "sources"
+WORKDIR = SOURCES
+DRIFTED: list[str] = []
 REGISTRY = json.loads((DATA / "SOURCES.json").read_text(encoding="utf-8"))["sources"]
 TIMEOUT = 120
-USER_AGENT = "ai-energy-claim-provenance/0.1.0 (+https://ulissesflores.com/energia)"
+USER_AGENT = "ai-energy-claim-provenance/0.2.0 (+https://ulissesflores.com/energia)"
 
 
 def by_id(source_id: str) -> dict[str, Any]:
@@ -58,7 +64,7 @@ def by_id(source_id: str) -> dict[str, Any]:
 
 
 def download(entry: dict[str, Any], suffix: str) -> tuple[Path, str]:
-    """Fetch one source into ``sources/`` and digest it.
+    """Fetch one source into the working directory and digest it.
 
     Parameters
     ----------
@@ -72,8 +78,8 @@ def download(entry: dict[str, Any], suffix: str) -> tuple[Path, str]:
     tuple
         Path of the stored file and its SHA-256 hex digest.
     """
-    SOURCES.mkdir(exist_ok=True)
-    target = SOURCES / f"{entry['id']}{suffix}"
+    WORKDIR.mkdir(exist_ok=True)
+    target = WORKDIR / f"{entry['id']}{suffix}"
     request = urllib.request.Request(entry["url"], headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
         payload = response.read()
@@ -145,7 +151,8 @@ def digest_note(entry: dict[str, Any], digest: str) -> str:
     Returns
     -------
     str
-        Human-readable comparison.
+        Human-readable comparison. An unexpected drift is also remembered in ``DRIFTED``,
+        which makes the whole run fail.
     """
     recorded = entry.get("sha256")
     if recorded is None:
@@ -154,6 +161,7 @@ def digest_note(entry: dict[str, Any], digest: str) -> str:
         return f"digest matches {recorded[:12]}..."
     if entry.get("drift_expected"):
         return f"digest drifted as expected ({recorded[:12]}... -> {digest[:12]}...)"
+    DRIFTED.append(entry["id"])
     return (
         f"digest DRIFTED ({recorded[:12]}... -> {digest[:12]}...); the publisher changed the file"
     )
@@ -174,7 +182,7 @@ def check_mlperf() -> bool:
         path, digest = download(entry, ".json")
         print(f"       mlperf {round_name}: {digest_note(entry, digest)}")
         rebuilt += parsers.parse_mlperf_ledger(path.read_bytes(), round_name)
-    key = lambda row: (row["round"], row["id"])  # noqa: E731
+    key = lambda row: (row["round"], row["id"], row["model"], row["scenario"])  # noqa: E731
     same = sorted(rebuilt, key=key) == sorted(frozen, key=key)
     return report("mlperf_submissions.json", same, f"{len(rebuilt)} rows re-derived")
 
@@ -275,12 +283,17 @@ def check_pjm() -> bool:
 
 
 def check_eia() -> bool:
-    """Re-fetch the EIA series and check that every frozen month survives.
+    """Re-fetch the EIA series and check that every frozen month is still published.
+
+    EIA revises recent months, so a revised value is reported (with what it does to the two
+    headline variations) but is not a failure: the frozen file is the evidence retrieved on the
+    date in the registry, and the registry marks this source as expected to drift. A frozen
+    month that disappeared, or a live series that cannot give the two annual means, does fail.
 
     Returns
     -------
     bool
-        Whether the live series still contains every frozen month, unchanged.
+        Whether every frozen month is still present in the live series.
     """
     frozen = json.loads((DATA / "eia_retail_price_residential_us.json").read_text(encoding="utf-8"))
     entry = by_id("eia-residential-price")
@@ -291,12 +304,47 @@ def check_eia() -> bool:
         for row in json.loads(path.read_text(encoding="utf-8"))["response"]["data"]
     }
     was = {row["period"]: row["price"] for row in frozen["response"]["data"]}
-    revised = {k: (v, live.get(k)) for k, v in was.items() if live.get(k) != v}
-    return report(
+    missing = sorted(k for k in was if k not in live)
+    revised = {k: (v, live[k]) for k, v in was.items() if k in live and live[k] != v}
+    ok = report(
         "EIA monthly series",
-        not revised,
-        f"{len(was)} frozen months still present in {len(live)} live months",
+        not missing,
+        f"{len(was) - len(missing)} of {len(was)} frozen months present in {len(live)} live months",
     )
+    if revised:
+        print(f"       eia: {len(revised)} frozen months were revised by EIA since retrieval:")
+        for period, (old, new) in sorted(revised.items()):
+            print(f"         {period}: {old} -> {new}")
+        print(f"       eia effect on the headline: {_eia_effect(was, live)}")
+    return ok
+
+
+def _eia_effect(frozen: dict[str, str], live: dict[str, str]) -> str:
+    """Describe the 2020 to 2025 variation on the frozen and on the live series.
+
+    Parameters
+    ----------
+    frozen : dict
+        Frozen monthly prices, ``YYYY-MM`` to a decimal string.
+    live : dict
+        Freshly downloaded monthly prices.
+
+    Returns
+    -------
+    str
+        One line with both percentages, or the reason the live series cannot give one.
+    """
+    import eia
+
+    out = []
+    for name, series in (("frozen", frozen), ("live", live)):
+        floats = {k: float(v) for k, v in series.items()}
+        try:
+            first, last = eia.annual_mean(floats, 2020), eia.annual_mean(floats, 2025)
+        except ValueError as error:
+            return f"cannot compute on the {name} series ({error})"
+        out.append(f"{name} {(last - first) / first * 100:.2f}%")
+    return "2020 to 2025: " + ", ".join(out)
 
 
 CHECKS = (
@@ -321,24 +369,31 @@ def main() -> int:
     parser.add_argument(
         "--keep",
         action="store_true",
-        help="leave the downloaded sources in sources/ instead of deleting them",
+        help="put the downloaded sources in sources/ and leave them there",
     )
     args = parser.parse_args()
 
+    global WORKDIR
     failures = []
-    try:
+    with tempfile.TemporaryDirectory(prefix="aecp-sources-") as scratch:
+        WORKDIR = SOURCES if args.keep else Path(scratch)
         for name, check in CHECKS:
             print(f"--- {name}")
             if not check():
                 failures.append(name)
-    finally:
-        if not args.keep and SOURCES.exists():
-            shutil.rmtree(SOURCES)
 
+    if DRIFTED:
+        changed = ", ".join(DRIFTED)
+        print(f"\nTrack 2 FAILED: the publisher changed {changed} since the digest was recorded")
+        return 1
     if failures:
         print(f"\nTrack 2 FAILED for: {', '.join(failures)}")
         return 1
-    print("\nTrack 2 complete: every frozen figure re-derived from its primary source.")
+    print(
+        "\nTrack 2 complete: the checks above passed. Not compared with the publishers: "
+        "Deng Table 1 (the 179x ratio), Microsoft Table 13, the PJM cap flags, and the "
+        "power/ and ranging/ inputs."
+    )
     return 0
 
 

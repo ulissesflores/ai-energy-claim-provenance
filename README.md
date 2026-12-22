@@ -14,7 +14,7 @@
 [![reproducible](https://img.shields.io/badge/reproducible-SHA--256_chain-brightgreen.svg)](output/hash-chain.md)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18564/badge)](https://www.bestpractices.dev/projects/18564)
 
-`0.1.0` · pre-release, no DOI yet · [github.com/ulissesflores/ai-energy-claim-provenance](https://github.com/ulissesflores/ai-energy-claim-provenance)
+`0.2.0` · pre-release, no DOI yet · [github.com/ulissesflores/ai-energy-claim-provenance](https://github.com/ulissesflores/ai-energy-claim-provenance)
 
 </div>
 
@@ -86,17 +86,15 @@ python make_provenance.py --verify
 python run_all.py
 ```
 
-`--verify` first: it compares the committed files with the committed seal. `run_all.py` then rewrites
-`output/results.json`, runs the tests and **re-seals** the chain, so on its own it would accept any
-edit of the data; the CI workflow verifies first and fails on any change of `output/`.
+`--verify` first: it compares the committed files with the committed seal. `run_all.py` repeats that check and stops, writing nothing, if a sealed file changed; it also refuses derived results that differ from the committed `output/results.json`. A new version that changes the evidence runs `python run_all.py --reseal`, which rewrites `output/results.json`, runs the tests and **re-seals** the chain. The CI workflow verifies first and fails on any change of `output/`.
 
 Expected output:
 
 ```text
-provenance verified: a17644ff6ab4645f91fac952cfd606ce28574cbbf44bc311994c34949c3bdf25 (26 files)
+provenance verified: 047d8544bdfa0e14f50672e79ed661117b5a66afc8c01f923ba25723cb2e508f (29 files)
 results written: .../output/results.json (5 conjuntos)
-85 passed
-provenance written: a17644ff6ab4645f91fac952cfd606ce28574cbbf44bc311994c34949c3bdf25
+107 passed
+provenance written: 047d8544bdfa0e14f50672e79ed661117b5a66afc8c01f923ba25723cb2e508f
 ```
 
 <picture>
@@ -105,7 +103,7 @@ provenance written: a17644ff6ab4645f91fac952cfd606ce28574cbbf44bc311994c34949c3b
 </picture>
 
 To go back to the publishers instead of trusting `data/` - needs network access and `pdftotext`
-(Poppler). The run deletes the `sources/` folder of the repository when it ends; keep nothing there:
+(Poppler). The downloads go to a temporary folder that is deleted when the run ends; `--keep` puts them in `sources/` instead, replacing files of the same name and removing nothing else:
 
 ```bash
 python fetch_sources.py
@@ -149,8 +147,8 @@ the arithmetic in `code/`.
 
 - Nothing about intent or about what was measured. A row lacks the power flag if no power result was
   submitted, accepted or published with it; the ledger does not say which. The projection keeps a
-  boolean, not the power values, and does not separate a missing field from a false one.
-- The 1,971 frozen rows are 312 distinct records (the projection drops benchmark and scenario); the
+  boolean, not the power values, and refuses a row whose flag is missing or is not a boolean.
+- The 1,971 frozen rows are 1,971 result lines, each told apart by submission ID, model and scenario; the
   170 NVIDIA rows belong to 21 submission IDs and Lenovo's 12 to two. Twelve v5.0 rows are labelled
   `datacenter,edge` and fall outside the exact datacenter count.
 - `_MaxQ` is a directory name under `closed/NVIDIA/results`; another name could hide a power run.
@@ -160,8 +158,7 @@ the arithmetic in `code/`.
   locations do not account for, not proof that no location was published anywhere. Why Brazil is
   absent is not stated by the document.
 - PJM: the 2026/2027 and 2027/2028 reports state that prices cleared at the cap; the 2028/2029 text
-  frozen here says all four zones cleared at $325.00 and does not itself name the cap. The test
-  counts three flagged auctions; it does not compare them with a published cap.
+  frozen here says all four zones cleared at $325.00 and does not itself name the cap. The test checks which three auctions are flagged; it does not compare them with a published cap.
 - Ratios between languages come from one model (Qwen3-8B), one benchmark (Belebele) and one GPU;
   nothing here tests whether they hold for other models or hardware, and no absolute figure travels
   to production systems. The preprint has not been peer reviewed.
@@ -170,17 +167,17 @@ the arithmetic in `code/`.
   examined.
 
 **Frozen.** `data/` is what publishers said on a date, not a live feed. Moved reports turn Track 2
-red; a changed digest is reported but does not by itself fail the run. The Deng companion dataset and
+red; an unexpected change of a digest fails the run, while a source marked as drifting by design (the EIA series) is only reported. The Deng companion dataset and
 the paper text are deliberately absent, so the "second cheapest of 122" ordering verifies in Track 2
 only - see [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
 
 ## Integrity
 
 ```text
-chain_hash = a17644ff6ab4645f91fac952cfd606ce28574cbbf44bc311994c34949c3bdf25
+chain_hash = 047d8544bdfa0e14f50672e79ed661117b5a66afc8c01f923ba25723cb2e508f
 ```
 
-One SHA-256 chain over 26 files: the three entry points, `code/`, `tests/`, `data/` and
+One SHA-256 chain over 29 files: the three entry points, `code/`, `tests/`, `data/` and
 `output/results.json`. Recompute and compare:
 
 ```bash
@@ -196,7 +193,7 @@ survives a change of machine.
 Track 2 (`fetch_sources.py`) re-derives the MLPerf ledger rows, the NVIDIA system names, the Deng
 Table 5 rows and ranks, the Microsoft Table 15 rows, the PJM prices and the EIA series. It does **not**
 re-check the Deng Table 1 ratio, the Microsoft Table 13 totals, the PJM cap flags or the `power/` and
-`ranging/` directories, although its last line says every frozen figure was re-derived.
+`ranging/` directories, and its last line lists them.
 
 ## Layout
 
@@ -229,7 +226,7 @@ docs/adr/              decisions, including what the seal covers
 
 ## Citation
 
-No DOI yet: this repository is pre-release at version `0.1.0`, and the first GitHub release will be
+No DOI yet: this repository is pre-release at version `0.2.0`, and the first GitHub release will be
 the one that mints it. Until then, cite the commit you ran (`git rev-parse HEAD`).
 
 ```bibtex
@@ -239,7 +236,7 @@ the one that mints it. Until then, cite the commit you ran (`git rev-parse HEAD`
              self-calculated figures in "O Brasil virou destino de data center
              e não mede o que eles gastam"},
   year    = {2026},
-  version = {0.1.0},
+  version = {0.2.0},
   url     = {https://github.com/ulissesflores/ai-energy-claim-provenance}
 }
 ```

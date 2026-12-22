@@ -4,7 +4,8 @@ Article claims covered
 ----------------------
 - 29 locations in Table 15 summing to 15,931,489 MWh, 43 percent of the
   company's electricity.
-- Queretaro is the only Latin American location published, at 6,362 MWh.
+- Queretaro (Mexico) is the only Latin American location published, at 6,362 MWh;
+  the rows are selected by country (``LATAM_COUNTRIES``), not by name.
 - Table 13 reports 661,556 MWh for Latin America, so 655,194 MWh - 99.04 percent
   of the region - carries no published location.
 
@@ -19,7 +20,33 @@ from typing import Any
 from loaders import load
 
 FILE = "microsoft_fy25.json"
-LATAM_PUBLISHED_LOCATION = "Queretaro"
+# Table 15 lists no region named Latin America (its rows sit under "Americas"), so the rows that
+# belong to the Table 13 Latin America total are picked by country. Every country of the region
+# is listed, not only the one the table has today, so a new Latin American row is counted and a
+# new row from outside the region is not.
+LATAM_COUNTRIES = frozenset(
+    {
+        "Argentina",
+        "Bolivia",
+        "Brazil",
+        "Chile",
+        "Colombia",
+        "Costa Rica",
+        "Cuba",
+        "Dominican Republic",
+        "Ecuador",
+        "El Salvador",
+        "Guatemala",
+        "Honduras",
+        "Mexico",
+        "Nicaragua",
+        "Panama",
+        "Paraguay",
+        "Peru",
+        "Uruguay",
+        "Venezuela",
+    }
+)
 
 
 def compute() -> dict[str, Any]:
@@ -39,7 +66,7 @@ def compute() -> dict[str, Any]:
     company_total = regional["total_electricity_mwh_fy25"]
     latam_total = regional["latin_america_mwh_fy25"]
     latam_located = sum(
-        row["electricity_mwh"] for row in locations if row["location"] == LATAM_PUBLISHED_LOCATION
+        row["electricity_mwh"] for row in locations if row["country"] in LATAM_COUNTRIES
     )
     unlocated = latam_total - latam_located
 

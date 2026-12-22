@@ -1,6 +1,6 @@
 [project]
 name = "ai-energy-claim-provenance"
-version = "0.1.0"
+version = "0.2.0"
 requires-python = ">=3.11"
 description = "Companion repository for 'O Brasil virou destino de data center e não mede o que eles gastam': every number the article calculates itself, recomputed from its primary source and locked by a test."
 readme = "README.md"

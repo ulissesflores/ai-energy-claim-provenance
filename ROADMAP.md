@@ -1,6 +1,6 @@
 # Roadmap
 
-## 0.2.0 - candidates
+## 0.3.0 - candidates
 
 - **A Colab notebook** that runs Track 1 and verifies the chain hash from a
   cold browser, the way `blast-radius-containment` does. The repository is

@@ -79,17 +79,17 @@ def test_headline_numbers_are_the_derived_ones() -> None:
 
 
 def test_row_structure_numbers_come_from_the_frozen_rows() -> None:
-    """1,971 rows, 312 distinct records, 21 NVIDIA IDs, two Lenovo IDs, twelve mixed-suite rows."""
+    """1,971 rows, one result line each, 21 NVIDIA IDs, two Lenovo IDs, twelve mixed-suite rows."""
     rows = json.loads((ROOT / "data" / "mlperf_submissions.json").read_text(encoding="utf-8"))
     nvidia = [r for r in rows if r["submitter"] == "NVIDIA" and r["suite"] == "datacenter"]
     lenovo = [r for r in rows if r["submitter"] == "Lenovo" and r["has_power"]]
     assert len(rows) == 1971
-    assert len({json.dumps(r, sort_keys=True) for r in rows}) == 312
+    assert len({(r["round"], r["id"], r["model"], r["scenario"]) for r in rows}) == 1971
     assert len({r["id"] for r in nvidia}) == 21
     assert len({r["id"] for r in lenovo}) == 2
     assert sum(1 for r in rows if r["suite"] == "datacenter,edge") == 12
     t = _text("en")
-    for shown in ("1,971", "312", "21 submission IDs", "Twelve v5.0 rows"):
+    for shown in ("1,971", "21 submission IDs", "Twelve v5.0 rows"):
         assert shown in t
 
 
@@ -104,7 +104,7 @@ def test_seal_in_the_text_is_the_committed_seal() -> None:
 
 
 def test_expected_test_count_is_the_real_one() -> None:
-    """The quick start shows how many tests a plain ``pytest`` collects."""
+    """The quick start and ``REPRODUCIBILITY.md`` show the count a plain ``pytest`` collects."""
     out = subprocess.run(
         [sys.executable, "-m", "pytest", "--collect-only", "-q", "-p", "no:cacheprovider"],
         cwd=ROOT,
@@ -116,6 +116,8 @@ def test_expected_test_count_is_the_real_one() -> None:
     assert count is not None
     for lang in FILES:
         assert f"{count.group(1)} passed" in _text(lang), lang
+    reproducibility = (ROOT / "REPRODUCIBILITY.md").read_text(encoding="utf-8")
+    assert f"{count.group(1)} passed" in reproducibility
 
 
 def test_the_five_languages_carry_the_same_numbers() -> None:

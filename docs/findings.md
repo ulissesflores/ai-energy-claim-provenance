@@ -49,8 +49,7 @@ reports disagree about a shared year.
 **The cap flag is weaker than the prices.** The 2026/2027 and 2027/2028 reports
 say all prices cleared at the cap. The 2028/2029 text frozen here says all four
 zones cleared at $325.00 and does not name the cap, so its flag is the
-author's reading. The test counts three flagged auctions; it does not compare
-them with a published cap, and Track 2 does not re-check the flags.
+author's reading. The test checks which three auctions are flagged, and that the two later reports and the price carry the cap wording; it does not compare them with a published cap, and Track 2 does not re-check the flags.
 
 **What would move it.** A later auction extends the series; PJM revising a
 report changes its digest, which Track 2 reports.
@@ -64,11 +63,17 @@ from November 2022 to June 2026, the latest month in the frozen series.
 year, in nominal cents per kWh - not adjusted for inflation, not weighted by
 sales volume. That rule is pinned in `code/eia.py` because a different rule
 gives a different number for the same series. The second figure compares two
-single months, not annual means, and the annual mean accepts a year with fewer
+single months, not annual means, and the annual mean refuses a year with fewer
 than twelve months.
 
-**What would move it.** The EIA revising a past month. Track 2 checks every
-already-frozen month against the live series and goes red on any revision.
+**What would move it.** The EIA revising a past month. Track 2 checks that every
+frozen month is still published, lists every revision and prints the 2020 to 2025
+variation on the frozen and on the live series. On 2026-12-22 the EIA had revised
+15 of the 306 frozen months (January 2025 to June 2026; the largest, April 2025,
+went from 17.55 to 17.20 cents per kWh): the variation is 31.72 percent on the
+frozen series and 31.21 percent on the live one, so "about 32" becomes "about 31"
+when rounded. The frozen file is the evidence as retrieved on 2026-09-04 and is not
+edited; the article's figure follows it.
 
 ## 4. Microsoft datacenter electricity, by location
 
@@ -82,8 +87,7 @@ location listed in Table 15.
 the same document; the share is one division. The two tables do not cover the
 same population: Table 13 is a regional total, Table 15 lists a subset of
 datacenters. The result is what the listed locations do not account for, not a
-proof that the document publishes no location for it. The code takes Queretaro
-(Mexico) as the only Latin American row by name; Track 2 re-checks the Table 15
+proof that the document publishes no location for it. The code selects the Latin American rows by country (19 countries listed in `code/microsoft.py`), and only Queretaro (Mexico) is among the 29 locations; Track 2 re-checks the Table 15
 rows but not the Table 13 totals.
 
 **The caveat travels with the number.** Table 15 covers only Microsoft-owned
@@ -103,9 +107,10 @@ for H100 in v4.0 and H200 in v4.1 and for no round after.
 **Derived.** A row counts as NVIDIA when `submitter == "NVIDIA"` and as
 datacenter when `suite == "datacenter"`. "Carrying measured power" means the
 ledger's `has_power` flag is true; the frozen projection stores that flag as a
-boolean (`bool(entry.get("has_power"))`), so a missing field and a false one are
-the same here, and the power values themselves are not kept. The 1,971 frozen
-rows reduce to 312 distinct projected records; NVIDIA's 170 rows span 21
+boolean read strictly (a missing field or a value that is not a boolean stops the
+parser instead of counting as true or false), and the power values themselves are
+not kept. The 1,971 frozen rows are 1,971 result lines, each told apart by
+submission ID, model and scenario; NVIDIA's 170 rows span 21
 submission IDs and Lenovo's 12 span two; twelve v5.0 rows carry the suite
 `datacenter,edge` and are outside the exact datacenter count. Both filters matter: NVIDIA also
 submits a handful of edge rows - zero, one and two across the three rounds -

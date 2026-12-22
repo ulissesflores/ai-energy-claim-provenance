@@ -15,8 +15,7 @@ abstract: >-
   downloading the primary documents from their publishers (the README lists
   what it does and does not re-check).
 type: software
-version: "0.1.0"
-date-released: "2026-09-04"
+version: "0.2.0"
 license: Apache-2.0
 repository-code: "https://github.com/ulissesflores/ai-energy-claim-provenance"
 url: "https://ulissesflores.com/energia"
