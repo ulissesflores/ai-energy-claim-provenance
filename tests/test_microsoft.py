@@ -46,8 +46,25 @@ def test_only_one_latin_american_location_is_published() -> None:
     countries = {
         row["location"]: row["country"] for row in load(microsoft.FILE)["table_15_locations"]
     }
-    latin = [loc for loc, country in countries.items() if country in {"Mexico", "Brazil", "Chile"}]
+    latin = [loc for loc, country in countries.items() if country in microsoft.LATAM_COUNTRIES]
     assert latin == ["Queretaro"]
+
+
+def test_latin_america_is_selected_by_country_not_by_name(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A new row from a Latin American country counts; a new row from elsewhere does not."""
+    raw = load(microsoft.FILE)
+    extra = [
+        {
+            "region": "Americas",
+            "location": "Sao Paulo",
+            "country": "Brazil",
+            "electricity_mwh": 100,
+        },
+        {"region": "Americas", "location": "Toronto", "country": "Canada", "electricity_mwh": 7},
+    ]
+    patched = {**raw, "table_15_locations": raw["table_15_locations"] + extra}
+    monkeypatch.setattr(microsoft, "load", lambda _name: patched)
+    assert microsoft.compute()["latin_america_located_mwh"] == 6362 + 100
 
 
 def test_the_one_line_subtraction_the_article_publishes() -> None:

@@ -28,6 +28,32 @@ _MSFT_ROW = re.compile(
 _PJM_PRICE = re.compile(r"^\s*(?:Capacity|Performance)\s+(\d{4}/\d{2})\**\s+\$([\d,]+\.\d{2})")
 
 
+def _power_flag(entry: dict[str, Any]) -> bool:
+    """Read the ledger's ``has_power`` flag without guessing.
+
+    Parameters
+    ----------
+    entry : dict
+        One ledger row.
+
+    Returns
+    -------
+    bool
+        The flag, exactly as the ledger states it.
+
+    Raises
+    ------
+    ValueError
+        If the field is missing or is not a JSON boolean. ``bool("false")`` is true and
+        ``bool(None)`` is false, so coercing would turn a format change in the ledger into
+        a silent change of the count the repository publishes.
+    """
+    value = entry.get("has_power")
+    if not isinstance(value, bool):
+        raise ValueError(f"ledger row {entry.get('ID')!r}: has_power is {value!r}, not a boolean")
+    return value
+
+
 def parse_mlperf_ledger(raw: bytes, round_name: str) -> list[dict[str, Any]]:
     """Reduce one MLPerf ``summary_results.json`` to the rows the claims need.
 
@@ -41,7 +67,9 @@ def parse_mlperf_ledger(raw: bytes, round_name: str) -> list[dict[str, Any]]:
     Returns
     -------
     list of dict
-        Rows whose suite mentions ``datacenter`` or whose submitter is NVIDIA.
+        Rows whose suite mentions ``datacenter`` or whose submitter is NVIDIA. One row is one
+        result line: the submission ``id`` repeats across models and scenarios, so the row
+        carries ``model`` and ``scenario`` to tell them apart.
     """
     rows = []
     for entry in json.loads(raw):
@@ -56,7 +84,9 @@ def parse_mlperf_ledger(raw: bytes, round_name: str) -> list[dict[str, Any]]:
                 "suite": entry.get("Suite"),
                 "category": entry.get("Category"),
                 "accelerator": entry.get("Accelerator"),
-                "has_power": bool(entry.get("has_power")),
+                "model": entry.get("Model"),
+                "scenario": entry.get("Scenario"),
+                "has_power": _power_flag(entry),
             }
         )
     return rows

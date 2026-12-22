@@ -130,7 +130,9 @@
       "sha256": null,
       "retrieved": "2026-09-04",
       "drift_expected": true,
-      "drift_note": "A live API listing; no stable digest. Re-listing must still show _MaxQ only in v4.0 and v4.1."
+      "drift_note": "A live API listing has no stable digest. The digest of the frozen listing is recorded in frozen_file_sha256 instead; re-listing must still show _MaxQ only in v4.0 and v4.1.",
+      "frozen_file": "mlperf_nvidia_systems.json",
+      "frozen_file_sha256": "3ee3d89a198d34356caf5ed7324498b68ef7edf7fb4782862a04b72f98ccccc6"
     }
   ]
 }

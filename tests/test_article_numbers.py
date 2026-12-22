@@ -5,7 +5,8 @@ appears in the article (Portuguese), the middle column is what this repository
 derives, the right column is the value that was published. A red row here means
 the article and the code disagree - which is the whole point of the repository.
 
-Article: https://ulissesflores.com/artigos/consumo-energia-ia
+Article: https://ulissesflores.com/energia (it redirects to
+https://ulissesflores.com/artigos/consumo-energia-ia; the metadata uses the short address).
 """
 
 from __future__ import annotations

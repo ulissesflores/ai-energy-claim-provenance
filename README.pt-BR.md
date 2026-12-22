@@ -14,7 +14,7 @@
 [![reproducible](https://img.shields.io/badge/reproducible-SHA--256_chain-brightgreen.svg)](output/hash-chain.md)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18564/badge)](https://www.bestpractices.dev/projects/18564)
 
-`0.1.0` · pré-lançamento, ainda sem DOI · [github.com/ulissesflores/ai-energy-claim-provenance](https://github.com/ulissesflores/ai-energy-claim-provenance)
+`0.2.0` · pré-lançamento, ainda sem DOI · [github.com/ulissesflores/ai-energy-claim-provenance](https://github.com/ulissesflores/ai-energy-claim-provenance)
 
 </div>
 
@@ -88,18 +88,15 @@ python make_provenance.py --verify
 python run_all.py
 ```
 
-Primeiro o `--verify`: ele compara os arquivos versionados com o selo versionado. Depois o
-`run_all.py` regrava `output/results.json`, roda os testes e **sela de novo** a cadeia; sozinho,
-aceitaria qualquer edição dos dados. O fluxo de CI verifica primeiro e falha diante de qualquer
-mudança em `output/`.
+Primeiro o `--verify`: ele compara os arquivos versionados com o selo versionado. O `run_all.py` repete essa checagem e para, sem gravar nada, se um arquivo selado mudou; também recusa resultados derivados que difiram do `output/results.json` versionado. Uma versão nova que muda a evidência roda `python run_all.py --reseal`, que regrava `output/results.json`, roda os testes e **sela de novo** a cadeia. O fluxo de CI verifica primeiro e falha diante de qualquer mudança em `output/`.
 
 Saída esperada:
 
 ```text
-provenance verified: a17644ff6ab4645f91fac952cfd606ce28574cbbf44bc311994c34949c3bdf25 (26 files)
+provenance verified: 047d8544bdfa0e14f50672e79ed661117b5a66afc8c01f923ba25723cb2e508f (29 files)
 results written: .../output/results.json (5 conjuntos)
-85 passed
-provenance written: a17644ff6ab4645f91fac952cfd606ce28574cbbf44bc311994c34949c3bdf25
+107 passed
+provenance written: 047d8544bdfa0e14f50672e79ed661117b5a66afc8c01f923ba25723cb2e508f
 ```
 
 <picture>
@@ -108,7 +105,7 @@ provenance written: a17644ff6ab4645f91fac952cfd606ce28574cbbf44bc311994c34949c3b
 </picture>
 
 Para voltar às editoras em vez de confiar em `data/`, são necessários acesso à rede e `pdftotext`
-(Poppler). A execução apaga a pasta `sources/` do repositório ao terminar; não guarde nada lá:
+(Poppler). Os downloads vão para uma pasta temporária, apagada ao fim da execução; `--keep` os coloca em `sources/`, substituindo arquivos de mesmo nome e sem remover mais nada:
 
 ```bash
 python fetch_sources.py
@@ -152,9 +149,8 @@ aritmética de `code/`.
 
 - Nada sobre intenção nem sobre o que foi medido. Uma linha não tem o indicador de potência se
   nenhum resultado de potência foi submetido, aceito ou publicado com ela; o registro não diz qual
-  dos casos. A projeção guarda um booleano, não os valores de potência, e não separa campo ausente
-  de campo com valor false.
-- As 1.971 linhas congeladas são 312 registros distintos (a projeção descarta benchmark e cenário);
+  dos casos. A projeção guarda um booleano, não os valores de potência, e recusa uma linha cujo indicador esteja ausente ou não seja booleano.
+- As 1.971 linhas congeladas são 1.971 linhas de resultado, cada uma distinguida por ID de submissão, modelo e cenário;
   as 170 linhas da NVIDIA pertencem a 21 IDs de submissão e as 12 da Lenovo a dois. Doze linhas da
   v5.0 estão rotuladas `datacenter,edge` e ficam fora da contagem exata de datacenter.
 - `_MaxQ` é um nome de diretório sob `closed/NVIDIA/results`; outro nome poderia esconder uma
@@ -165,8 +161,7 @@ aritmética de `code/`.
   locais da Tabela 15 não explicam, não prova de que nenhum local foi publicado em outro lugar. O
   documento não diz por que o Brasil está ausente.
 - PJM: os relatórios de 2026/2027 e 2027/2028 afirmam que os preços liquidaram no teto; o texto de
-  2028/2029 congelado aqui diz que as quatro zonas liquidaram a US$ 325,00 e não nomeia o teto. O
-  teste conta três leilões marcados; não os compara com um teto publicado.
+  2028/2029 congelado aqui diz que as quatro zonas liquidaram a US$ 325,00 e não nomeia o teto. O teste confere quais três leilões estão marcados; não os compara com um teto publicado.
 - As razões entre idiomas vêm de um modelo (Qwen3-8B), um benchmark (Belebele) e uma GPU; nada
   aqui testa se valem para outros modelos ou equipamentos, e os valores absolutos não podem ser
   extrapolados diretamente para sistemas de produção. O preprint ainda não foi revisado por pares.
@@ -175,7 +170,7 @@ aritmética de `code/`.
   não foram examinados.
 
 **Congelado.** `data/` é o que as editoras disseram numa data, não um fluxo ao vivo. Relatório
-movido deixa a Track 2 vermelha; um digest alterado é relatado, mas não falha a execução por si só.
+movido deixa a Track 2 vermelha; uma mudança inesperada de digest falha a execução, enquanto uma fonte marcada como variável por natureza (a série da EIA) é apenas relatada.
 O conjunto de dados que acompanha o estudo de Deng et al. e o texto do artigo estão ausentes de propósito, então a
 ordem "segundo mais barato de 122" só se verifica na Track 2; veja
 [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
@@ -183,10 +178,10 @@ ordem "segundo mais barato de 122" só se verifica na Track 2; veja
 ## Integridade
 
 ```text
-chain_hash = a17644ff6ab4645f91fac952cfd606ce28574cbbf44bc311994c34949c3bdf25
+chain_hash = 047d8544bdfa0e14f50672e79ed661117b5a66afc8c01f923ba25723cb2e508f
 ```
 
-Uma cadeia SHA-256 sobre 26 arquivos: os três pontos de entrada, `code/`, `tests/`, `data/` e
+Uma cadeia SHA-256 sobre 29 arquivos: os três pontos de entrada, `code/`, `tests/`, `data/` e
 `output/results.json`. Recalcule e compare:
 
 ```bash
@@ -202,8 +197,8 @@ troca de máquina.
 A Track 2 (`fetch_sources.py`) re-deriva as linhas do registro do MLPerf, os nomes dos sistemas da
 NVIDIA, as linhas e posições da Tabela 5 de Deng, as linhas da Tabela 15 da Microsoft, os preços da
 PJM e a série da EIA. Ela **não** reconfere a razão da Tabela 1 de Deng, os totais da Tabela 13 da
-Microsoft, os indicadores de teto da PJM nem os diretórios `power/` e `ranging/`, embora a última
-linha diga que cada número congelado foi re-derivado.
+Microsoft, os indicadores de teto da PJM nem os diretórios `power/` e `ranging/`, e a última
+linha os lista.
 
 ## Estrutura
 
@@ -236,7 +231,7 @@ docs/adr/              decisions, including what the seal covers
 
 ## Citação
 
-Ainda sem DOI: este repositório está em pré-lançamento na versão `0.1.0`, e o primeiro release do
+Ainda sem DOI: este repositório está em pré-lançamento na versão `0.2.0`, e o primeiro release do
 GitHub será o que o gera. Até lá, cite o commit que você executou (`git rev-parse HEAD`).
 
 ```bibtex
@@ -246,7 +241,7 @@ GitHub será o que o gera. Até lá, cite o commit que você executou (`git rev-
              self-calculated figures in "O Brasil virou destino de data center
              e não mede o que eles gastam"},
   year    = {2026},
-  version = {0.1.0},
+  version = {0.2.0},
   url     = {https://github.com/ulissesflores/ai-energy-claim-provenance}
 }
 ```
