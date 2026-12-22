@@ -231,8 +231,7 @@ docs/adr/              decisions, including what the seal covers
 
 ## Citação
 
-Ainda sem DOI: este repositório está em pré-lançamento na versão `0.2.0`, e o primeiro release do
-GitHub será o que o gera. Até lá, cite o commit que você executou (`git rev-parse HEAD`).
+Ainda sem DOI: a `0.2.0` é um pré-lançamento sem DOI; o DOI virá com um release posterior. Até lá, cite o commit que você executou (`git rev-parse HEAD`).
 
 ```bibtex
 @software{flores_ai_energy_claim_provenance_2026,
