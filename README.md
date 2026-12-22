@@ -226,8 +226,7 @@ docs/adr/              decisions, including what the seal covers
 
 ## Citation
 
-No DOI yet: this repository is pre-release at version `0.2.0`, and the first GitHub release will be
-the one that mints it. Until then, cite the commit you ran (`git rev-parse HEAD`).
+No DOI yet: `0.2.0` is a pre-release without a DOI; the DOI comes with a later release. Until then, cite the commit you ran (`git rev-parse HEAD`).
 
 ```bibtex
 @software{flores_ai_energy_claim_provenance_2026,

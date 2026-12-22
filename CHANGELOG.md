@@ -6,7 +6,7 @@ All notable changes to this project are documented here. The format follows
 
 ## [0.2.0] - 2026-12-22
 
-Pre-DOI, still no GitHub release. Fixes the defects the previous version listed in ADR 0004; the
+Pre-release without a DOI (GitHub pre-release v0.2.0); the DOI comes with a later release. Fixes the defects the previous version listed in ADR 0004; the
 sealed files changed, so the seal is new. No published number changed.
 
 ### Changed
@@ -26,13 +26,12 @@ sealed files changed, so the seal is new. No published number changed.
   committed file; `--reseal` is for a new version.
 - The registry records a digest for the live NVIDIA listing (of the frozen copy); the PJM cap flags
   are tested by position.
-- Metadata: no release date for a release that does not exist; `.zenodo.json` is closed with a
+- Metadata: no release date written before the release existed; `.zenodo.json` is closed with a
   description.
 
 ## [0.1.0] - 2026-09-04
 
-Pre-DOI. No GitHub release exists yet: the first release will be the release
-candidate that mints the DOI.
+Pre-DOI. No GitHub release was made for 0.1.0; the first GitHub release is v0.2.0, a pre-release without a DOI.
 
 ### Added
 

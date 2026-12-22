@@ -242,7 +242,7 @@ docs/adr/              decisions, including what the seal covers
 
 ## ציטוט
 
-עדיין בלי DOI: המאגר נמצא בטרום-פרסום בגרסה `0.2.0`, וההפצה הראשונה ב-GitHub תהיה זו שמנפיקה אותו. עד אז, צטטו את ה-commit שהרצתם (`git rev-parse HEAD`).
+עדיין בלי DOI: `0.2.0` היא גרסת טרום-פרסום ללא DOI; ה-DOI יגיע עם הפצה מאוחרת יותר. עד אז, צטטו את ה-commit שהרצתם (`git rev-parse HEAD`).
 
 </div>
 

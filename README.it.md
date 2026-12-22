@@ -230,8 +230,7 @@ docs/adr/              decisions, including what the seal covers
 
 ## Citazione
 
-Ancora senza DOI: questo repository è in pre-rilascio alla versione `0.2.0`, e il primo rilascio
-GitHub sarà quello che lo genera. Fino ad allora, cita il commit che hai eseguito
+Ancora senza DOI: `0.2.0` è un pre-rilascio senza DOI; il DOI arriverà con un rilascio successivo. Fino ad allora, cita il commit che hai eseguito
 (`git rev-parse HEAD`).
 
 ```bibtex
