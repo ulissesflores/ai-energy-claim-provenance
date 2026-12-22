@@ -50,4 +50,4 @@ jobs:
       - name: Lint
         run: ruff check .
       - name: Docstring coverage must be total
-        run: interrogate -c pyproject.toml -f 100 code tests run_all.py make_provenance.py fetch_sources.py conftest.py
+        run: interrogate -c pyproject.toml -f 100 code tests assets run_all.py make_provenance.py fetch_sources.py conftest.py

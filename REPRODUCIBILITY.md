@@ -1,8 +1,9 @@
 # Reproducibility
 
 Two tracks. Track 1 is offline and takes seconds; Track 2 goes back to the
-publishers and takes a few minutes. Both must be green before the article's
-numbers can be called reproduced.
+publishers and takes a few minutes. Track 1 shows that the code gives the
+published numbers from the frozen evidence; Track 2 shows that part of that
+evidence still matches the sources. Neither re-measures anything.
 
 ## Two seals
 
@@ -17,7 +18,9 @@ dishonest:
 A publisher can move a report, revise a table or take a page down. When that
 happens the derivation stays valid and Track 2 goes red - which is the correct
 signal, not a bug. Every entry in `data/SOURCES.json` records the SHA-256 of the
-file as retrieved, so drift is visible rather than silent.
+file as retrieved, except the live GitHub directory listing of NVIDIA systems
+(`"sha256": null`), so drift is visible rather than silent. Drift is *reported*;
+it does not by itself fail Track 2, which fails when a re-derived value differs.
 
 ## Track 1 - offline replication
 
@@ -30,17 +33,20 @@ python run_all.py
 
 `run_all.py` derives every number into `output/results.json`, runs the test
 suite against the values published in the article, and only then rebuilds the
-provenance seal. Expected tail:
-
-```text
-74 passed
-provenance written: <chain_hash>
-```
-
-Verify the committed seal without rebuilding it:
+provenance seal. Because it rewrites `output/results.json` and the seal itself,
+run the read-only check first, then the pipeline; the CI workflow does the same
+and fails on any change of `output/`:
 
 ```bash
 python make_provenance.py --verify
+python run_all.py
+```
+
+Expected tail of the second command:
+
+```text
+85 passed
+provenance written: <chain_hash>
 ```
 
 ## Track 2 - re-derivation from the primary sources
@@ -49,18 +55,31 @@ python make_provenance.py --verify
 python fetch_sources.py          # add --keep to inspect the downloads
 ```
 
-Needs network access and `pdftotext` (Poppler) for the five PDF sources. It
-downloads every entry of `data/SOURCES.json`, reports digest drift, re-parses
-each document with the parsers in `code/parsers.py` and compares the result
-against the frozen evidence. Downloads land in `sources/`, which is gitignored
-and deleted at the end unless `--keep` is passed.
+Needs network access and `pdftotext` (Poppler) for the six PDF sources (the
+Deng preprint, the Microsoft fact sheet and four PJM reports). It downloads
+every entry of `data/SOURCES.json`, reports digest drift, re-parses each
+document with the parsers in `code/parsers.py` and compares the result against
+the frozen evidence. Downloads land in `sources/`, which is gitignored; unless
+`--keep` is passed the whole `sources/` folder is deleted at the end, including
+files that were already there, so keep nothing in it.
+
+What it compares: the MLPerf ledger rows, the NVIDIA system directory names, the
+Deng Table 5 rows and ranks, the Microsoft Table 15 rows, the PJM clearing
+prices and the EIA series. What it does **not** compare: the Deng Table 1 ratio,
+the Microsoft Table 13 totals and the country assignment of locations, the PJM
+cap flags, and the `power/` and `ranging/` sub-directories of the `_MaxQ`
+evidence. Its closing line says every frozen figure was re-derived; read it with
+this list.
 
 Two sources drift by design and are marked `drift_expected` in the registry:
 
 - **EIA** appends a month at a time, so its digest changes; the check requires
   every already-frozen month to still be present with the same value.
 - **The GitHub API listing** of NVIDIA result directories has no stable digest;
-  the check requires `_MaxQ` to keep appearing only in v4.0 and v4.1.
+  the check requires the listing to equal the frozen one, which keeps `_MaxQ`
+  only in v4.0 and v4.1. Only the v4.1 H200 entry has its `power/` and `ranging/`
+  sub-folders frozen; the listing also contains a log and a CSV file next to the
+  system directories.
 
 ## What cannot be re-run
 
