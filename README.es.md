@@ -45,7 +45,7 @@ También está publicado en inglés, español, italiano y hebreo:
 
 Este repositorio es el acompañante de ese artículo. El código de los cálculos propios del artículo está aquí. La tabla de resultados dice qué valores se
 transcriben, se recalculan o se cuentan, y una prueba verifica que cada fila
-trae los números derivados en los cinco idiomas.
+muestra los números derivados en los cinco idiomas.
 
 ## Qué aporta
 

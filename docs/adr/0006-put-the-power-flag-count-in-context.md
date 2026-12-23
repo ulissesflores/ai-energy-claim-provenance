@@ -11,7 +11,7 @@ SPDX-FileCopyrightText: 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
 ## Context
 
 The README opened with "0 of 170 NVIDIA rows" and Lenovo's 12. Both counts are right, but the frozen ledgers also show
-that 31 of 1,956 datacenter rows carry the flag, from two of the 40 names in the `submitter` field. Without that, the usual case may look like an exception. Some sentences were also wider than the checks:
+that 31 of 1,956 datacenter rows carry the flag, from two of the 40 names in the `submitter` field. Without that, the usual case may look like an exception. Some claims also went beyond what the tests check:
 
 - The badge, the banner and the text promised a test for each number; changing 187.81 in the READMEs left the tests green.
 - The claim table compares values, not the wording of the article.
