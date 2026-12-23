@@ -4,7 +4,7 @@
 
 Purpose
 -------
-Draws every picture of the README from the derived results (``output/results.json``); no number is typed by hand. Claim map ("no picture without a claim"): card 1, MLPerf Inference datacenter result rows of rounds v5.0, v5.1 and v6.0 with the power flag, over all submitters (31 of 1,956); card 2, the NVIDIA rows among them with the flag (0 of 170); card 3, the English to Southern Pashto energy ratio as printed in Table 1 of the preprint (179x); card 4, the share of Microsoft's Latin America total that the Table 15 locations do not account for (99.04%); the chart, the five PJM capacity auction clearing prices; the banner states the first two cards. Each figure says what the cited document contains, not why.
+Draws the banner, the cards and the chart with result values read from ``output/results.json``. Claim map ("no picture without a claim"): card 1, MLPerf Inference datacenter result rows of rounds v5.0, v5.1 and v6.0 with the power flag, over all submitters (31 of 1,956); card 2, the NVIDIA rows among them with the flag (0 of 170); card 3, the Southern Pashto to English energy ratio as printed in Table 1 of the preprint (179x); card 4, the share of Microsoft's Latin America total that the Table 15 locations do not account for (99.04%); the chart, the five PJM capacity auction clearing prices; the banner states the first two cards. Each figure says what the cited document contains, not why.
 
 Inputs
 ------
@@ -348,7 +348,7 @@ def measure() -> dict:
     -------
     dict
         The MLPerf counts (datacenter rows and those with the power flag, for all submitters and
-        for NVIDIA), the English to Southern Pashto ratio of Table 1, the share of Microsoft's
+        for NVIDIA), the Southern Pashto to English ratio of Table 1, the share of Microsoft's
         Latin America total not accounted for by the Table 15 locations, and the five PJM
         clearing prices with their delivery years; also written to ``facts.json`` and locked by
         ``test_brand_numbers.py``.

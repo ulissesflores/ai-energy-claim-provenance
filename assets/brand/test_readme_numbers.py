@@ -92,7 +92,7 @@ def test_headline_numbers_are_the_derived_ones() -> None:
 
 
 def test_the_results_table_prints_the_derived_numbers() -> None:
-    """Each row of the results table, in five languages, has the derived numbers and no other."""
+    """Each row has the derived numbers and, besides them, only years, rounds and labels."""
     r = _results()
     deng, eia, ms = r["deng_languages"], r["eia_prices"], r["microsoft_locations"]
     ml, pjm = r["mlperf_power"], r["pjm_auctions"]

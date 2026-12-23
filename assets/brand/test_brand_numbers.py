@@ -53,7 +53,7 @@ def test_mlperf_counts_come_from_the_frozen_rows() -> None:
 
 
 def test_texts_fit_the_pictures() -> None:
-    """No text overflows: two lines for the banner, three for a card label."""
+    """The banner text wraps to at most two lines and a card label to three."""
     facts = make_brand.measure()
     for lang in make_brand.LANGS:
         width = 26 if make_brand.MARKS[lang]["rtl"] else 30
@@ -79,7 +79,7 @@ def test_microsoft_share_is_the_published_subtraction() -> None:
 
 
 def test_pjm_prices_and_deng_ratio_are_the_frozen_ones() -> None:
-    """The five clearing prices and the printed English to Southern Pashto ratio."""
+    """The five clearing prices and the printed Southern Pashto to English ratio."""
     f = make_brand.measure()
     prices = [a["price_usd_mw_day"] for a in _data("pjm_auctions.json")["auctions"]]
     assert prices == [f[k] for k in sorted(k for k in f if k.startswith("pjm_"))]

@@ -23,8 +23,8 @@
 > **31 de 1.956 linhas de resultado** trazem o indicador de potência do registro (`has_power`). Elas são
 > de dois nomes do campo `submitter`, Fujitsu e Lenovo. A NVIDIA tem **170 linhas, nenhuma com o
 > indicador**. Nas duas rodadas anteriores, as listagens dela têm um diretório de sistema `_MaxQ` cada
-> (H100 na v4.0, H200 na v4.1); nestas três, nenhum. Isso é um nome de diretório, e só o da v4.1 tem as
-> subpastas `power/` e `ranging/` congeladas aqui. As contagens dizem o que foi publicado, não o que
+> (H100 na v4.0, H200 na v4.1); nestas três, nenhum. Isso é um nome de diretório, e só para o da v4.1 a
+> listagem congelada mostra `power/` e `ranging/`. As contagens dizem o que foi publicado, não o que
 > mais foi medido nem por quê.
 
 <picture>
@@ -131,7 +131,7 @@ python fetch_sources.py
   <img alt="Preço de liquidação do leilão de capacidade da PJM em USD por MW-dia: 28,92; 269,92; 329,17; 333,44 e 325,00 para os anos de entrega de 2024/2025 a 2028/2029." src="assets/brand/chart-pt-BR-light.svg" width="100%">
 </picture>
 
-Fora do artigo: somando todos os nomes do campo `submitter`, o indicador está em 19 de 905 linhas na
+Somando todos os nomes do campo `submitter`, o indicador está em 19 de 905 linhas na
 v5.0 (Fujitsu), 12 de 586 na v5.1 (Lenovo) e 0 de 465 na v6.0, 31 de 1.956 ao todo. O campo tem 40 nomes.
 
 O raciocínio seção por seção, incluindo o que cada número precisaria para mudar, está em
@@ -167,8 +167,7 @@ aritmética de `code/`.
 - Benchmarks fora do MLPerf Inference: Datacenter (Green500, SPECpower, outras suítes do MLPerf)
   não foram examinados.
 
-**Congelado.** `data/` é o que as editoras disseram numa data, não um fluxo ao vivo. Um relatório
-movido ou um digest inesperado deixa a Track 2 vermelha. Um mês da EIA ausente ou uma listagem da NVIDIA diferente
+**Congelado.** `data/` é o que as editoras disseram numa data, não um fluxo ao vivo. Um relatório inacessível ou um digest inesperado deixa a Track 2 vermelha. Um mês da EIA ausente ou uma listagem da NVIDIA diferente
 também; um mês que a EIA revisou é só relatado.
 O conjunto de dados que acompanha o estudo de Deng et al. e o texto do artigo estão ausentes de propósito, então a
 ordem "segundo mais barato de 122" só se verifica na Track 2; veja

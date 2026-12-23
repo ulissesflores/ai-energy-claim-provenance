@@ -57,7 +57,7 @@ document with the parsers in `code/parsers.py` and compares the result against
 the frozen evidence. Downloads land in a temporary folder that is deleted at the end; with `--keep` they land in `sources/` (gitignored) instead, replacing files of the same name. Nothing that already exists in `sources/` is removed.
 
 What it compares: the MLPerf ledger rows, the NVIDIA system directory names, the
-energy, accuracy and rank of the five frozen languages of the Deng Table 5, the
+energy, accuracy and rank of the five frozen languages in Table 5 of Deng et al., the
 electricity of each Microsoft Table 15 location, the PJM clearing prices and the EIA series. What it does **not** compare: the Deng Table 1 ratio,
 the Microsoft Table 13 totals and the country assignment of locations, the PJM
 cap flags, and the `power/` and `ranging/` sub-directories of the `_MaxQ`

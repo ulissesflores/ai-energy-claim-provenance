@@ -24,7 +24,7 @@
 > di due nomi del campo `submitter`, Fujitsu e Lenovo. NVIDIA ha **170 righe, nessuna con
 > l'indicatore**. Nei due round precedenti, i suoi elenchi hanno una directory di sistema `_MaxQ`
 > ciascuno (H100 nella v4.0, H200 nella v4.1); in questi tre, nessuna. È un nome di directory, e solo
-> quella della v4.1 ha qui congelate le sottocartelle `power/` e `ranging/`. I conteggi dicono che cosa
+> per quella della v4.1 l'elenco congelato mostra `power/` e `ranging/`. I conteggi dicono che cosa
 > è stato pubblicato, non che cos'altro è stato misurato né perché.
 
 <picture>
@@ -60,7 +60,7 @@ lingue.
    dell'articolo non viene rilevata.
 3. **Provenienza nei due sensi.** Una catena SHA-256 sigilla codice, test, evidenza congelata e
    risultati derivati; e `fetch_sources.py` torna agli editori, riscarica le undici fonti e
-   ri-deriva parte dell'evidenza congelata dai documenti (l'elenco è in
+   rideriva parte dell'evidenza congelata dai documenti (l'elenco è in
    [Integrità](#integrità)).
 
 ## In sintesi
@@ -70,7 +70,7 @@ lingue.
 | Divario di energia tra lingue | 179x tra inglese e pashto meridionale (Tabella 1, trascritto; la Tabella 5 dà 187,8x per la stessa coppia) | Deng et al., arXiv:2606.21869v1 | cinque righe della Tabella 5 e il rapporto della Tabella 1; il dataset che accompagna lo studio (CC BY-NC-SA) è assente |
 | Aste di capacità PJM | 28,92 -> 269,92 -> 329,17 -> 333,44 -> 325,00 USD/MW-giorno | Rapporti delle Base Residual Auction PJM | cinque prezzi e un frammento di ancoraggio per prezzo |
 | Prezzo residenziale USA | +31,7% dalla media del 2020 a quella del 2025 | EIA API v2, `electricity/retail-sales` | la serie come servita (pubblico dominio) |
-| Microsoft per sede | 655.194 MWh, 99,04% del totale America Latina, non spiegati dalle sedi della Tabella 15 | Microsoft 2026 Environmental Data Fact Sheet | le 29 righe trascritte della Tabella 15 e tre totali della Tabella 13 |
+| Microsoft per sede | 655.194 MWh, 99,04% del totale dell'America Latina, non spiegati dalle sedi della Tabella 15 | Microsoft 2026 Environmental Data Fact Sheet | le 29 righe trascritte della Tabella 15 e tre totali della Tabella 13 |
 | Indicatore di potenza MLPerf | 31 di 1.956 righe di risultato con l'indicatore; NVIDIA, 0 di 170 | MLCommons `summary_results.json` (v5.0, v5.1, v6.0) | una proiezione filtrata di 1.971 righe (Apache-2.0) |
 
 ## Avvio rapido
@@ -131,8 +131,8 @@ python fetch_sources.py
   <img alt="Prezzo di chiusura dell'asta di capacità PJM in USD per MW-giorno: 28,92; 269,92; 329,17; 333,44 e 325,00 per gli anni di consegna dal 2024/2025 al 2028/2029." src="assets/brand/chart-it-light.svg" width="100%">
 </picture>
 
-Fuori dall'articolo: sommando tutti i nomi del campo `submitter`, l'indicatore è su 19 righe di 905 nella
-v5.0 (Fujitsu), 12 di 586 nella v5.1 (Lenovo) e 0 di 465 nella v6.0, 31 di 1.956 in tutto. Il campo ha 40
+Sommando tutti i nomi del campo `submitter`, l'indicatore è su 19 righe su 905 nella
+v5.0 (Fujitsu), 12 su 586 nella v5.1 (Lenovo) e 0 su 465 nella v6.0, 31 su 1.956 in tutto. Il campo ha 40
 nomi.
 
 Il ragionamento sezione per sezione, compreso ciò che servirebbe a spostare ogni cifra, è in
@@ -169,9 +169,8 @@ dell'articolo è quella di `code/`.
 - I benchmark fuori da MLPerf Inference: Datacenter (Green500, SPECpower, altre suite MLPerf) non
   sono stati esaminati.
 
-**Congelato.** `data/` è ciò che gli editori hanno detto in una data, non un flusso in tempo reale. Un
-rapporto spostato o un digest inatteso rende rossa la Track 2. Anche un mese EIA mancante o un elenco NVIDIA
-diverso; un mese che la EIA ha rivisto viene solo segnalato. Il dataset che accompagna lo studio di Deng et al. e il testo dell'articolo sono assenti di proposito,
+**Congelato.** `data/` è ciò che gli editori hanno detto in una data, non un flusso in tempo reale. Un rapporto irraggiungibile o un digest inatteso rende rossa la Track 2. Anche un mese EIA mancante o un elenco NVIDIA
+diverso; un mese che l'EIA ha rivisto viene solo segnalato. Il dataset che accompagna lo studio di Deng et al. e il testo dell'articolo sono assenti di proposito,
 quindi l'ordine "seconda più economica su 122" si verifica solo nella Track 2; vedi
 [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
 
@@ -194,7 +193,7 @@ fonte è stata letta né che un valore sia corretto. Gli anelli per file sono in
 i README, `pyproject.toml` e tutto ciò che sta in `assets/` restano fuori dalla catena, così il
 sigillo sopravvive al cambio di macchina.
 
-La Track 2 (`fetch_sources.py`) ri-deriva le righe del registro MLPerf, i nomi dei sistemi NVIDIA,
+La Track 2 (`fetch_sources.py`) rideriva le righe del registro MLPerf, i nomi dei sistemi NVIDIA,
 l'energia, l'accuratezza e la posizione di cinque lingue della Tabella 5 di Deng, l'elettricità di ogni
 sede della Tabella 15 di Microsoft, i prezzi PJM e la serie EIA. **Non** ricontrolla il rapporto della
 Tabella 1 di Deng, i totali della Tabella 13 di Microsoft, il paese di ogni sede, gli indicatori di

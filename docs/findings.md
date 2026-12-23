@@ -2,7 +2,7 @@
 
 One section per set: what the article publishes, how this repository derives it,
 and what would move the number. The table of claims,
-31 published values against the derived ones, is `tests/test_article_numbers.py`. A value is either
+31 published claims against the derived values, is `tests/test_article_numbers.py`. A value is either
 *transcribed* from a document, *recomputed* by arithmetic over transcribed
 values, or *counted* over frozen rows; the README table says which.
 
@@ -116,7 +116,7 @@ submission IDs and Lenovo's 12 span two; twelve v5.0 rows carry the suite
 submits a handful of edge rows - zero, one and two across the three rounds -
 which sit outside the claim and are reported separately, also without power.
 
-**How common the flag is.** Not in the article: over all submitters, the flag is on 19 of 905 datacenter rows in
+**How common the flag is.** Over all submitters, the flag is on 19 of 905 datacenter rows in
 v5.0 (all Fujitsu), 12 of 586 in v5.1 (all Lenovo) and 0 of 465 in v6.0. That is 31 of 1,956 rows and two of the 40
 names in the `submitter` field, so a submitter without the flag is the usual case in these rounds.
 

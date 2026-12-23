@@ -23,8 +23,8 @@
 > **31 of 1,956 result rows** carry the ledger's power flag (`has_power`). They belong to two names in
 > the `submitter` field, Fujitsu and Lenovo. NVIDIA has **170 rows, none with the flag**. In the two
 > rounds before, its listings hold one `_MaxQ` system directory each (H100 in v4.0, H200 in v4.1); in
-> these three, none. That is a directory name, and only the v4.1 one has its `power/` and `ranging/`
-> sub-folders frozen here. The counts say what was published, not what else was measured, nor why.
+> these three, none. That is a directory name, and only for the v4.1 one does the
+> frozen listing show `power/` and `ranging/`. The counts say what was published, not what else was measured, nor why.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-en-dark.svg">
@@ -129,8 +129,8 @@ python fetch_sources.py
   <img alt="PJM capacity auction clearing price in USD per MW-day: 28.92, 269.92, 329.17, 333.44 and 325.00 for delivery years 2024/2025 to 2028/2029." src="assets/brand/chart-en-light.svg" width="100%">
 </picture>
 
-Not in the article: over all submitters, the flag is on 19 of 905 rows in v5.0 (Fujitsu), 12 of 586 in
-v5.1 (Lenovo) and 0 of 465 in v6.0, 31 of 1,956 in all. The ledgers list 40 names as submitter.
+Over all submitters, the flag is on 19 of 905 rows in v5.0 (Fujitsu), 12 of 586 in
+v5.1 (Lenovo) and 0 of 465 in v6.0, 31 of 1,956 in all. The `submitter` field has 40 distinct names.
 
 Section-by-section reasoning, including what each number would take to move, is in
 [`docs/findings.md`](docs/findings.md).
@@ -163,7 +163,7 @@ the arithmetic in `code/`.
 - Benchmarks outside MLPerf Inference: Datacenter (Green500, SPECpower, other MLPerf suites) were not
   examined.
 
-**Frozen.** `data/` is what publishers said on a date, not a live feed. A moved report or an unexpected digest
+**Frozen.** `data/` is what publishers said on a date, not a live feed. An unreachable report or an unexpected digest
 turns Track 2 red. So does a missing EIA month or a changed NVIDIA listing; a month the EIA revised is only reported. The Deng companion dataset and
 the paper text are deliberately absent, so the "second cheapest of 122" ordering verifies in Track 2
 only - see [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
@@ -188,7 +188,7 @@ the README files, `pyproject.toml` and everything under `assets/` are outside th
 survives a change of machine.
 
 Track 2 (`fetch_sources.py`) re-derives the MLPerf ledger rows, the NVIDIA system names, the energy,
-accuracy and rank of five languages of the Deng Table 5, the electricity of each Microsoft Table 15
+accuracy and rank of five languages in Table 5 of Deng et al., the electricity of each Microsoft Table 15
 location, the PJM prices and the EIA series. It does **not** re-check the Deng Table 1 ratio, the
 Microsoft Table 13 totals, the country of each location, the PJM cap flags or the `power/` and
 `ranging/` directories.
