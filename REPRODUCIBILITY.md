@@ -30,7 +30,7 @@ pip install -r requirements.txt
 python run_all.py
 ```
 
-`run_all.py` starts by verifying the committed seal and stops, writing nothing, if a sealed file changed. It then derives every number, refuses them if they differ from the committed `output/results.json`, runs the test suite against the values published in the article, and rebuilds the provenance seal (to the same hash, since nothing changed). A new version that changes the evidence is the one case for `python run_all.py --reseal`, which skips the first two checks and rewrites `output/results.json` and the seal. The CI workflow verifies first and fails on any change of `output/`:
+`run_all.py` starts by verifying the committed seal and stops before rewriting the results or the seal if a sealed file changed. It then derives the numbers, refuses them if they differ from the committed `output/results.json`, runs the test suite against the values published in the article, and rebuilds the provenance seal (to the same hash, since nothing changed). A new version that changes the evidence is the one case for `python run_all.py --reseal`, which skips the first two checks and rewrites `output/results.json` and the seal; the new seal then goes into the five READMEs and the recordings. The CI workflow verifies first and fails on a change to the committed files in `output/`:
 
 ```bash
 python make_provenance.py --verify
@@ -40,7 +40,7 @@ python run_all.py
 Expected tail of the second command:
 
 ```text
-107 passed
+109 passed
 provenance written: <chain_hash>
 ```
 
@@ -57,11 +57,11 @@ document with the parsers in `code/parsers.py` and compares the result against
 the frozen evidence. Downloads land in a temporary folder that is deleted at the end; with `--keep` they land in `sources/` (gitignored) instead, replacing files of the same name. Nothing that already exists in `sources/` is removed.
 
 What it compares: the MLPerf ledger rows, the NVIDIA system directory names, the
-Deng Table 5 rows and ranks, the Microsoft Table 15 rows, the PJM clearing
-prices and the EIA series. What it does **not** compare: the Deng Table 1 ratio,
+energy, accuracy and rank of the five frozen languages of the Deng Table 5, the
+electricity of each Microsoft Table 15 location, the PJM clearing prices and the EIA series. What it does **not** compare: the Deng Table 1 ratio,
 the Microsoft Table 13 totals and the country assignment of locations, the PJM
 cap flags, and the `power/` and `ranging/` sub-directories of the `_MaxQ`
-evidence. Its closing line lists them.
+evidence. Its closing line lists them, except the country assignment.
 
 Two sources drift by design and are marked `drift_expected` in the registry:
 

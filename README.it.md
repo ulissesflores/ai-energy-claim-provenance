@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-it-dark.svg">
-  <img alt="Nei registri di MLPerf Inference: Datacenter, 0 delle 170 righe di risultato NVIDIA riportano l'indicatore di potenza; Lenovo ne ha 12 su B200." src="assets/brand/banner-it-light.svg" width="100%">
+  <img alt="Nei registri di MLPerf Inference: Datacenter, 31 righe di risultato su 1.956 riportano l'indicatore di potenza; NVIDIA, 0 di 170." src="assets/brand/banner-it-light.svg" width="100%">
 </picture>
 
 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · **Italiano** · [עברית](README.he.md)
@@ -10,7 +10,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSES/Apache-2.0.txt)
 [![License: CC BY 4.0](https://img.shields.io/badge/prose-CC--BY--4.0-lightgrey.svg)](LICENSES/CC-BY-4.0.txt)
 [![Python](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
-[![tests](https://img.shields.io/badge/tests-published_numbers_asserted-brightgreen.svg)](tests/)
+[![tests](https://img.shields.io/badge/tests-results_table_checked-informational.svg)](tests/)
 [![reproducible](https://img.shields.io/badge/reproducible-SHA--256_chain-brightgreen.svg)](output/hash-chain.md)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18564/badge)](https://www.bestpractices.dev/projects/18564)
 
@@ -20,16 +20,16 @@
 
 > [!IMPORTANT]
 > **Risultato.** Nei registri congelati di MLPerf Inference: Datacenter dei round v5.0, v5.1 e v6.0,
-> **170 righe di risultato** hanno NVIDIA come sottomettitore e **nessuna** riporta l'indicatore di
-> potenza del registro (`has_power`). Nella v5.1 Lenovo ha **12 righe con quell'indicatore su B200**.
-> Questi conteggi descrivono ciò che i registri hanno pubblicato; non dicono se siano state fatte
-> altre misure di potenza, né perché una riga abbia o non abbia l'indicatore. Le directory di sistema
-> `_MaxQ` esistono negli elenchi della v4.0 (H100) e della v4.1 (H200) e in nessuno dei tre round
-> successivi; quella della v4.1 contiene le sottocartelle `power/` e `ranging/`.
+> **31 righe di risultato su 1.956** riportano l'indicatore di potenza del registro (`has_power`). Sono
+> di due nomi del campo `submitter`, Fujitsu e Lenovo. NVIDIA ha **170 righe, nessuna con
+> l'indicatore**. Nei due round precedenti, i suoi elenchi hanno una directory di sistema `_MaxQ`
+> ciascuno (H100 nella v4.0, H200 nella v4.1); in questi tre, nessuna. È un nome di directory, e solo
+> quella della v4.1 ha qui congelate le sottocartelle `power/` e `ranging/`. I conteggi dicono che cosa
+> è stato pubblicato, non che cos'altro è stato misurato né perché.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-it-dark.svg">
-  <img alt="0 di 170 righe di risultato datacenter NVIDIA con l'indicatore di potenza; 12 righe di risultato Lenovo con l'indicatore di potenza su B200 nella v5.1; 179x di energia del pashto meridionale rispetto all'inglese, come stampato nella Tabella 1; 99,04% dell'elettricità di Microsoft in America Latina non è in nessuna sede elencata nella Tabella 15." src="assets/brand/cards-it-light.svg" width="100%">
+  <img alt="31 di 1.956 righe di risultato datacenter con l'indicatore di potenza; 0 di 170 righe NVIDIA con l'indicatore; 179x di energia del pashto meridionale rispetto all'inglese, come stampato nella Tabella 1; 99,04% del totale di Microsoft in America Latina non spiegato dalle sedi della Tabella 15." src="assets/brand/cards-it-light.svg" width="100%">
 </picture>
 
 ## L'articolo
@@ -43,13 +43,9 @@ pubblicato il 2026-09-04 su [ulissesflores.com/energia](https://ulissesflores.co
 [/energia-it](https://ulissesflores.com/energia-it) ·
 [/energia-he](https://ulissesflores.com/energia-he).
 
-> [!NOTE]
-> Questo repository è stato pubblicato prima dell'articolo di proposito: l'ultimo paragrafo
-> dell'articolo rimanda qui, quindi l'indirizzo doveva esistere prima che il testo potesse citarlo.
-
-Questo repository è il compagno di quell'articolo. Ogni cifra che l'articolo calcola da sé è qui come
-codice, con un test che blocca il valore pubblicato. Un valore è trascritto invece di essere
-ricalcolato, i 179x della Tabella 1 del preprint di Deng et al., e la tabella qui sotto dice quale.
+Questo repository è il compagno di quell'articolo. Il codice dei calcoli propri dell'articolo è qui. La tabella dei risultati dice quali valori sono
+trascritti, ricalcolati o contati, e un test confronta i suoi numeri con quelli derivati, nelle cinque
+lingue.
 
 ## Cosa offre
 
@@ -58,10 +54,10 @@ ricalcolato, i 179x della Tabella 1 del preprint di Deng et al., e la tabella qu
    capacità di PJM, la variazione del prezzo residenziale dell'elettricità negli USA, l'elettricità
    dei datacenter di Microsoft per sede rispetto al totale regionale e il conteggio delle righe di
    risultato NVIDIA con l'indicatore di potenza nei registri di MLPerf Inference: Datacenter.
-2. **Una tabella da affermazione ad asserzione.** `tests/test_article_numbers.py` ha 31 righe, una per
-   frase o etichetta di figura pubblicata, che collega il testo dell'articolo al valore che questo
-   codice deriva. Se i due divergono, la suite diventa rossa. Non conserva il testo dell'articolo: una
-   modifica successiva dell'articolo non viene rilevata.
+2. **Una tabella delle affermazioni.** `tests/test_article_numbers.py` ha 31 righe: la frase o
+   etichetta di figura pubblicata, il valore atteso e il valore che questo codice deriva. Il test
+   confronta i due valori; il testo è un'etichetta e non viene controllato. Una modifica successiva
+   dell'articolo non viene rilevata.
 3. **Provenienza nei due sensi.** Una catena SHA-256 sigilla codice, test, evidenza congelata e
    risultati derivati; e `fetch_sources.py` torna agli editori, riscarica le undici fonti e
    ri-deriva parte dell'evidenza congelata dai documenti (l'elenco è in
@@ -72,10 +68,10 @@ ricalcolato, i 179x della Tabella 1 del preprint di Deng et al., e la tabella qu
 | Insieme | Cifra principale | Fonte primaria | Cosa è conservato qui |
 |---|---|---|---|
 | Divario di energia tra lingue | 179x tra inglese e pashto meridionale (Tabella 1, trascritto; la Tabella 5 dà 187,8x per la stessa coppia) | Deng et al., arXiv:2606.21869v1 | cinque righe della Tabella 5 e il rapporto della Tabella 1; il dataset che accompagna lo studio (CC BY-NC-SA) è assente |
-| Aste di capacità PJM | 28,92 -> 269,92 -> 329,17 -> 333,44 -> 325,00 USD/MW-giorno | Rapporti delle Base Residual Auction PJM | cinque prezzi e una breve frase di ancoraggio per rapporto |
+| Aste di capacità PJM | 28,92 -> 269,92 -> 329,17 -> 333,44 -> 325,00 USD/MW-giorno | Rapporti delle Base Residual Auction PJM | cinque prezzi e un frammento di ancoraggio per prezzo |
 | Prezzo residenziale USA | +31,7% dalla media del 2020 a quella del 2025 | EIA API v2, `electricity/retail-sales` | la serie come servita (pubblico dominio) |
-| Microsoft per sede | 655.194 MWh, 99,04% del totale America Latina, fuori da ogni sede della Tabella 15 | Microsoft 2026 Environmental Data Fact Sheet | le 29 righe trascritte della Tabella 15 e tre totali della Tabella 13 |
-| Indicatore di potenza MLPerf | 170 righe di risultato NVIDIA, 0 con l'indicatore | MLCommons `summary_results.json` (v5.0, v5.1, v6.0) | una proiezione filtrata di 1.971 righe (Apache-2.0) |
+| Microsoft per sede | 655.194 MWh, 99,04% del totale America Latina, non spiegati dalle sedi della Tabella 15 | Microsoft 2026 Environmental Data Fact Sheet | le 29 righe trascritte della Tabella 15 e tre totali della Tabella 13 |
+| Indicatore di potenza MLPerf | 31 di 1.956 righe di risultato con l'indicatore; NVIDIA, 0 di 170 | MLCommons `summary_results.json` (v5.0, v5.1, v6.0) | una proiezione filtrata di 1.971 righe (Apache-2.0) |
 
 ## Avvio rapido
 
@@ -87,14 +83,14 @@ python make_provenance.py --verify
 python run_all.py
 ```
 
-Prima `--verify`: confronta i file versionati con il sigillo versionato. `run_all.py` ripete quel controllo e si ferma, senza scrivere nulla, se un file sigillato è cambiato; rifiuta anche risultati derivati che differiscano dall'`output/results.json` versionato. Una versione nuova che cambia l'evidenza esegue `python run_all.py --reseal`, che riscrive `output/results.json`, esegue i test e **risigilla** la catena. Il flusso di CI verifica prima e fallisce davanti a qualsiasi cambio in `output/`.
+Prima `--verify`: confronta i file con la catena registrata in `output/provenance.json`. `run_all.py` ripete quel controllo e si ferma prima di riscrivere i risultati o il sigillo se un file sigillato è cambiato; rifiuta anche risultati derivati che differiscano dall'`output/results.json` versionato. Una versione nuova che cambia l'evidenza esegue `python run_all.py --reseal`, poi mette il sigillo nuovo nei cinque README, rifà le registrazioni ed esegue di nuovo `python run_all.py`. Il flusso di CI verifica prima e fallisce davanti a un cambio nei file versionati di `output/`.
 
 Output atteso:
 
 ```text
 provenance verified: 047d8544bdfa0e14f50672e79ed661117b5a66afc8c01f923ba25723cb2e508f (29 files)
 results written: .../output/results.json (5 conjuntos)
-107 passed
+109 passed
 provenance written: 047d8544bdfa0e14f50672e79ed661117b5a66afc8c01f923ba25723cb2e508f
 ```
 
@@ -135,6 +131,10 @@ python fetch_sources.py
   <img alt="Prezzo di chiusura dell'asta di capacità PJM in USD per MW-giorno: 28,92; 269,92; 329,17; 333,44 e 325,00 per gli anni di consegna dal 2024/2025 al 2028/2029." src="assets/brand/chart-it-light.svg" width="100%">
 </picture>
 
+Fuori dall'articolo: sommando tutti i nomi del campo `submitter`, l'indicatore è su 19 righe di 905 nella
+v5.0 (Fujitsu), 12 di 586 nella v5.1 (Lenovo) e 0 di 465 nella v6.0, 31 di 1.956 in tutto. Il campo ha 40
+nomi.
+
 Il ragionamento sezione per sezione, compreso ciò che servirebbe a spostare ogni cifra, è in
 [`docs/findings.md`](docs/findings.md) (in inglese).
 
@@ -155,8 +155,8 @@ dell'articolo è quella di `code/`.
 - `_MaxQ` è un nome di directory sotto `closed/NVIDIA/results`; un altro nome potrebbe nascondere
   un'esecuzione con misura di potenza. Solo la directory H200 della v4.1 ha le sottocartelle `power/` e
   `ranging/` congelate.
-- Microsoft: la Tabella 15 copre datacenter di proprietà sotto controllo operativo e lascia fuori le
-  sedi sotto l'1% del totale; la Tabella 13 è un totale regionale più ampio. I 655.194 MWh sono ciò
+- Microsoft: la Tabella 15 copre datacenter di proprietà sotto controllo operativo e lascia fuori sedi che
+  insieme rappresentano meno dell'1% del totale; la Tabella 13 è un totale regionale più ampio. I 655.194 MWh sono ciò
   che le sedi della Tabella 15 non spiegano, non la prova che nessuna sede sia stata pubblicata
   altrove. Il documento non dice perché il Brasile manchi.
 - PJM: i rapporti 2026/2027 e 2027/2028 affermano che i prezzi hanno chiuso al tetto; il testo
@@ -170,7 +170,8 @@ dell'articolo è quella di `code/`.
   sono stati esaminati.
 
 **Congelato.** `data/` è ciò che gli editori hanno detto in una data, non un flusso in tempo reale. Un
-rapporto spostato rende rossa la Track 2; un cambio inatteso di digest fa fallire l'esecuzione, mentre una fonte marcata come variabile per natura (la serie EIA) viene solo segnalata. Il dataset che accompagna lo studio di Deng et al. e il testo dell'articolo sono assenti di proposito,
+rapporto spostato o un digest inatteso rende rossa la Track 2. Anche un mese EIA mancante o un elenco NVIDIA
+diverso; un mese che la EIA ha rivisto viene solo segnalato. Il dataset che accompagna lo studio di Deng et al. e il testo dell'articolo sono assenti di proposito,
 quindi l'ordine "seconda più economica su 122" si verifica solo nella Track 2; vedi
 [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
 
@@ -187,17 +188,17 @@ Una catena SHA-256 su 29 file: i tre punti di ingresso, `code/`, `tests/`, `data
 python make_provenance.py --verify
 ```
 
-Il sigillo mostra che questi file sono quelli versionati; non autentica chi li ha scritti, quando una
+Il controllo mostra che questi file corrispondono alla catena registrata; non autentica chi li ha scritti, quando una
 fonte è stata letta né che un valore sia corretto. Gli anelli per file sono in
 [`output/hash-chain.md`](output/hash-chain.md). Il lockfile, la versione di Python, la documentazione,
 i README, `pyproject.toml` e tutto ciò che sta in `assets/` restano fuori dalla catena, così il
 sigillo sopravvive al cambio di macchina.
 
-La Track 2 (`fetch_sources.py`) ri-deriva le righe del registro MLPerf, i nomi dei sistemi NVIDIA, le
-righe e le posizioni della Tabella 5 di Deng, le righe della Tabella 15 di Microsoft, i prezzi PJM e
-la serie EIA. **Non** ricontrolla il rapporto della Tabella 1 di Deng, i totali della Tabella 13 di
-Microsoft, gli indicatori di tetto PJM né le directory `power/` e `ranging/`, e la sua ultima
-riga li elenca.
+La Track 2 (`fetch_sources.py`) ri-deriva le righe del registro MLPerf, i nomi dei sistemi NVIDIA,
+l'energia, l'accuratezza e la posizione di cinque lingue della Tabella 5 di Deng, l'elettricità di ogni
+sede della Tabella 15 di Microsoft, i prezzi PJM e la serie EIA. **Non** ricontrolla il rapporto della
+Tabella 1 di Deng, i totali della Tabella 13 di Microsoft, il paese di ogni sede, gli indicatori di
+tetto PJM né le directory `power/` e `ranging/`.
 
 ## Struttura
 
@@ -258,7 +259,7 @@ ciascuna fonte, sono nel [`NOTICE`](NOTICE); i dati di altri editori restano sot
 
 ## Riferimenti
 
-- Deng et al., *The Language-Energy Divide*, [arXiv:2606.21869v1](https://arxiv.org/abs/2606.21869) (preprint)
+- Deng et al., *The Language-Energy Divide*, [arXiv:2606.21869v1](https://arxiv.org/abs/2606.21869v1) (preprint)
 - MLCommons, [MLPerf Inference: Datacenter](https://mlcommons.org/benchmarks/inference-datacenter/)
 - Microsoft, [2026 Environmental Data Fact Sheet](https://aka.ms/SustainabilityFactsheet2026)
 - PJM Interconnection, [Base Residual Auction reports](https://www.pjm.com/markets-and-operations/rpm)

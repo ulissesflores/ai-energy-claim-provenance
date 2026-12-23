@@ -9,8 +9,8 @@ abstract: >-
   capacity auctions, the variation of the US residential electricity price, the
   sum of Microsoft's per-location datacenter electricity against its regional
   total, and the count of NVIDIA result rows carrying the power flag in the
-  MLPerf Inference: Datacenter ledgers. Every published number exists here as a
-  test assertion; a single SHA-256 chain seals code, tests, frozen evidence and
+  MLPerf Inference: Datacenter ledgers. Tests compare 31 published values with
+  the derived ones; a single SHA-256 chain seals code, tests, frozen evidence and
   derived results; and a second track re-derives part of the frozen evidence by
   downloading the primary documents from their publishers (the README lists
   what it does and does not re-check).
