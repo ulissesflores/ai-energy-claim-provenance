@@ -45,9 +45,9 @@ def _text(lang: str) -> str:
     return (ROOT / FILES[lang]).read_text(encoding="utf-8").translate(ISOLATES)
 
 
-def _numbers(lang: str) -> set[str]:
-    """Return the numeric tokens of one README (links and seal removed, point as decimal)."""
-    t = re.sub(r"\]\([^)]*\)", "](x)", _text(lang))
+def _numbers(lang: str, text: str | None = None) -> set[str]:
+    """Return the numeric tokens of a text (links and seal removed, point as decimal)."""
+    t = re.sub(r"\]\([^)]*\)", "](x)", _text(lang) if text is None else text)
     t = re.sub(r"[0-9a-f]{64}", "SEAL", t)
     t = re.sub(r"(?<=\d)[,.](?=\d{3}\b)", "", t)
     if lang != "en" and lang != "he":
@@ -74,8 +74,86 @@ def test_headline_numbers_are_the_derived_ones() -> None:
     assert round(r["eia_prices"]["pct_change_2020_to_2025"], 1) == 31.7
     assert round(r["eia_prices"]["pct_change_since_chatgpt_launch"], 1) == 17.9
     assert round(r["pjm_auctions"]["pct_increase_2024_25_to_2025_26"], 1) == 833.3
-    for shown in ("170", "465", "99.04", "655,194", "43.03", "31.7", "17.9", "833.3", "15,931,489"):
+    for shown in (
+        "31 of 1,956",
+        "19 of 905",
+        "12 of 586",
+        "0 of 465",
+        "170",
+        "99.04",
+        "655,194",
+        "43.03",
+        "31.7",
+        "17.9",
+        "833.3",
+        "15,931,489",
+    ):
         assert shown in t
+
+
+def test_the_results_table_prints_the_derived_numbers() -> None:
+    """Each row has the derived numbers and, besides them, only years, rounds and labels."""
+    r = _results()
+    deng, eia, ms = r["deng_languages"], r["eia_prices"], r["microsoft_locations"]
+    ml, pjm = r["mlperf_power"], r["pjm_auctions"]
+    ratio, right = deng["energy_ratio_vs_english"], deng["accuracy_pct"]
+    n, table_1 = str(deng["n_languages"]), deng["table_1_english_pashto_ratio"]
+    table_5, shan = deng["table_5_english_pashto_ratio"], ratio["shn_Mymr"]
+    portuguese, rank = ratio["por_Latn"], str(deng["rank_by_total_energy"]["por_Latn"])
+    first, last = eia["mean_2020_cents_kwh"], eia["mean_2025_cents_kwh"]
+    share, gap = ms["located_share_of_company_pct"], ms["latin_america_unlocated_mwh"]
+    nvidia = [str(v["nvidia_datacenter_rows"]) for v in ml["rounds"].values()]
+    total = str(ml["nvidia_datacenter_rows_total"])
+    flagged = str(ml["nvidia_datacenter_rows_with_power_total"])
+    lenovo, last_round = str(ml["lenovo_v51_power_rows"]), ml["rounds"]["v6.0"]
+    maxq = {k: len(v) for k, v in ml["nvidia_maxq_systems"].items()}
+    assert maxq == {"v4.0": 1, "v4.1": 1, "v5.0": 0, "v5.1": 0, "v6.0": 0}
+    expected = {
+        1: {n},
+        2: {f"{table_1:.0f}", f"{table_1:.1f}"},
+        3: {f"{table_5:.1f}", f"{table_5:.2f}"},
+        4: {n, rank, f"{portuguese:.2f}", f"{portuguese:.4f}"},
+        5: {f"{int(shan)}", f"{shan:.2f}", str(right["shn_Mymr"]), str(right["eng_Latn"])},
+        6: {f"{p:.2f}" for p in pjm["prices_usd_mw_day"]},
+        7: {f"{pjm['pct_increase_2024_25_to_2025_26']:.1f}"},
+        8: {f"{first:.2f}", f"{last:.2f}", f"{eia['pct_change_2020_to_2025']:.1f}"},
+        9: {
+            f"{eia['price_2022_11_cents_kwh']:.2f}",
+            f"{eia['price_latest_cents_kwh']:.2f}",
+            f"{eia['pct_change_since_chatgpt_launch']:.1f}",
+        },
+        10: {str(ms["n_locations"]), str(ms["located_sum_mwh"]), f"{share:.0f}", f"{share:.2f}"},
+        11: {
+            str(ms["latin_america_total_mwh"]),
+            str(ms["latin_america_located_mwh"]),
+            str(gap),
+            f"{ms['latin_america_unlocated_pct']:.2f}",
+        },
+        12: {*nvidia, total, flagged},
+        13: {lenovo},
+        14: {str(last_round["datacenter_rows_with_power"]), str(last_round["datacenter_rows"])},
+        15: {"4.0", "4.1", "5.0", "5.1", "6.0", "1", "0"},
+    }
+    names = {
+        2: {"1"},
+        3: {"5"},
+        8: {"2020", "2025"},
+        9: {"11", "2022", "2026"},
+        13: {"5.1", "200", "180"},
+        14: {"6.0"},
+    }
+    for lang in FILES:
+        rows = dict(re.findall(r"^\| (\d+) \| (.*)$", _text(lang), flags=re.M))
+        assert len(rows) == len(expected), lang
+        for k, series in ((6, pjm["prices_usd_mw_day"]), (8, (first, last))):
+            in_order = [f"{v:.2f}" for v in series]
+            assert re.findall(r"\d+\.\d{2}", rows[str(k)])[: len(in_order)] == in_order, (lang, k)
+        for k, numbers in expected.items():
+            prose, _, code = rows[str(k)].partition("`")
+            code = re.sub(r"table_\d", "table", code)
+            found = _numbers(lang, prose) | _numbers("en", code)
+            missing, extra = numbers - found, found - numbers - names.get(k, set())
+            assert not missing and not extra, (lang, k, missing, extra)
 
 
 def test_row_structure_numbers_come_from_the_frozen_rows() -> None:

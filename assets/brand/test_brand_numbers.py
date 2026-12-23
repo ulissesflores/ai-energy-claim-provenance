@@ -40,39 +40,46 @@ def _data(name: str):
 
 
 def test_mlperf_counts_come_from_the_frozen_rows() -> None:
-    """170 NVIDIA datacenter rows, none flagged; 12 Lenovo rows flagged on B200 (v5.1)."""
-    rows = _data("mlperf_submissions.json")
-    nvidia = [r for r in rows if r["submitter"] == "NVIDIA" and r["suite"] == "datacenter"]
-    lenovo = [
-        r
-        for r in rows
-        if r["submitter"] == "Lenovo"
-        and r["suite"] == "datacenter"
-        and r["round"] == "v5.1"
-        and r["has_power"]
-        and "B200" in str(r["accelerator"])
-    ]
+    """31 of 1,956 datacenter rows flagged, 19 Fujitsu and 12 Lenovo; 0 of 170 for NVIDIA."""
+    rows = [r for r in _data("mlperf_submissions.json") if r["suite"] == "datacenter"]
+    flagged = [r["submitter"] for r in rows if r["has_power"]]
     f = make_brand.measure()
-    assert f["nvidia_rows"] == len(nvidia) == 170
-    assert f["nvidia_power"] == sum(1 for r in nvidia if r["has_power"]) == 0
-    assert f["lenovo_rows"] == len(lenovo) == 12
+    assert f["all_rows"] == len(rows) == 1956
+    assert f["all_power"] == len(flagged) == 31
+    assert {name: flagged.count(name) for name in flagged} == {"Fujitsu": 19, "Lenovo": 12}
+    assert len({r["submitter"] for r in rows}) == 40
+    assert f["nvidia_rows"] == sum(1 for r in rows if r["submitter"] == "NVIDIA") == 170
+    assert f["nvidia_power"] == flagged.count("NVIDIA") == 0
+
+
+def test_texts_fit_the_pictures() -> None:
+    """The banner text wraps to at most two lines and a card label to three."""
+    facts = make_brand.measure()
+    for lang in make_brand.LANGS:
+        width = 26 if make_brand.MARKS[lang]["rtl"] else 30
+        for label in make_brand.SPEC["text"][lang]["cards"]:
+            assert len(make_brand.wrap(label, width)) <= 3, (lang, label)
+        tag = make_brand.SPEC["text"][lang]["tag"].format(**make_brand._vars(facts, lang))
+        width = 66 if make_brand.MARKS[lang]["rtl"] else 78
+        assert len(make_brand.wrap(tag, width)) <= 2, (lang, tag)
 
 
 def test_microsoft_share_is_the_published_subtraction() -> None:
     """Regional total minus the located Latin America rows, as a share of the regional total."""
     ms = _data("microsoft_fy25.json")
     f = make_brand.measure()
-    assert f["unlocated_mwh"] == 655194
     assert f["unlocated_pct"] == 99.04
     located = sum(
         r["electricity_mwh"] for r in ms["table_15_locations"] if r["country"] == "Mexico"
     )
     assert located == 6362
-    assert f["unlocated_mwh"] == ms["table_13"]["latin_america_mwh_fy25"] - located
+    total = ms["table_13"]["latin_america_mwh_fy25"]
+    assert total - located == 655194
+    assert round(100 * (total - located) / total, 2) == f["unlocated_pct"]
 
 
 def test_pjm_prices_and_deng_ratio_are_the_frozen_ones() -> None:
-    """The five clearing prices and the printed English to Southern Pashto ratio."""
+    """The five clearing prices and the printed Southern Pashto to English ratio."""
     f = make_brand.measure()
     prices = [a["price_usd_mw_day"] for a in _data("pjm_auctions.json")["auctions"]]
     assert prices == [f[k] for k in sorted(k for k in f if k.startswith("pjm_"))]

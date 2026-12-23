@@ -4,7 +4,7 @@
 
 Purpose
 -------
-Draws every picture of the README from the derived results (``output/results.json``); no number is typed by hand. Claim map ("no picture without a claim"): card 1, NVIDIA datacenter results in MLPerf Inference rounds v5.0, v5.1 and v6.0 against the same results carrying measured power (170 and 0); card 2, Lenovo results with measured power on B200 in v5.1 (12); card 3, the English to Southern Pashto energy ratio as printed in Table 1 of the preprint (179x); card 4, the share of Microsoft's Latin America electricity with no published location (99.04%); the chart, the five PJM capacity auction clearing prices; the banner states the first two cards. Each figure says what the cited document contains, not why.
+Draws the banner, the cards and the chart with result values read from ``output/results.json``. Claim map ("no picture without a claim"): card 1, MLPerf Inference datacenter result rows of rounds v5.0, v5.1 and v6.0 with the power flag, over all submitters (31 of 1,956); card 2, the NVIDIA rows among them with the flag (0 of 170); card 3, the Southern Pashto to English energy ratio as printed in Table 1 of the preprint (179x); card 4, the share of Microsoft's Latin America total that the Table 15 locations do not account for (99.04%); the chart, the five PJM capacity auction clearing prices; the banner states the first two cards. Each figure says what the cited document contains, not why.
 
 Inputs
 ------
@@ -241,7 +241,7 @@ def cards(spec: dict, lang: str, theme: str, facts: dict) -> str:
         label = (
             T["cards"][i].format(**spec["vars"](facts, lang)) if "vars" in spec else T["cards"][i]
         )
-        for k, line in enumerate(wrap(label, 30 if not rtl else 26)[:4]):
+        for k, line in enumerate(wrap(label, 30 if not rtl else 26)[:3]):
             body.append(text(cx, 124 + k * 21, line, c["ink"], 15, 400, anchor, rtl))
     v = spec["vars"](facts, lang) if "vars" in spec else {}
     alt = "; ".join(f"{n} {lbl.format(**v)}" for n, lbl in zip(shown, T["cards"], strict=True))
@@ -347,9 +347,9 @@ def measure() -> dict:
     Returns
     -------
     dict
-        The MLPerf counts (NVIDIA datacenter results and those with measured power, Lenovo
-        results with power on B200), the English to Southern Pashto ratio of Table 1, the share
-        of Microsoft's Latin America electricity with no published location, and the five PJM
+        The MLPerf counts (datacenter rows and those with the power flag, for all submitters and
+        for NVIDIA), the Southern Pashto to English ratio of Table 1, the share of Microsoft's
+        Latin America total not accounted for by the Table 15 locations, and the five PJM
         clearing prices with their delivery years; also written to ``facts.json`` and locked by
         ``test_brand_numbers.py``.
     """
@@ -363,10 +363,10 @@ def measure() -> dict:
     out = {
         "nvidia_rows": ml["nvidia_datacenter_rows_total"],
         "nvidia_power": ml["nvidia_datacenter_rows_with_power_total"],
-        "lenovo_rows": ml["lenovo_v51_power_rows"],
+        "all_rows": sum(v["datacenter_rows"] for v in ml["rounds"].values()),
+        "all_power": sum(v["datacenter_rows_with_power"] for v in ml["rounds"].values()),
         "pashto_ratio": deng["table_1_english_pashto_ratio"],
         "unlocated_pct": round(ms["latin_america_unlocated_pct"], 2),
-        "unlocated_mwh": ms["latin_america_unlocated_mwh"],
     }
     for year, price in zip(pjm["delivery_years"], pjm["prices_usd_mw_day"], strict=True):
         out["pjm_" + year[:4]] = price
@@ -378,10 +378,10 @@ def _vars(f: dict, lang: str) -> dict:
     v = {
         "n": fmt(f["nvidia_rows"], lang, 0),
         "z": fmt(f["nvidia_power"], lang, 0),
-        "l": fmt(f["lenovo_rows"], lang, 0),
+        "a": fmt(f["all_rows"], lang, 0),
+        "w": fmt(f["all_power"], lang, 0),
         "p": fmt(f["pashto_ratio"], lang, 0) + "x",
         "u": fmt(f["unlocated_pct"], lang, 2) + "%",
-        "m": fmt(f["unlocated_mwh"], lang, 0),
     }
     if MARKS[lang]["rtl"]:
         v = {k: "\u2066" + x + "\u2069" for k, x in v.items()}
@@ -400,83 +400,88 @@ SPEC = {
     "text": {
         "en": dict(
             title="AI energy claims, traced",
-            tag="In the MLPerf Inference: Datacenter ledgers, {z} of {n} NVIDIA result rows carry the power flag; Lenovo has {l} on B200.",
-            chips="five recomputations  ·  every number a test  ·  frozen primary sources  ·  sealed SHA-256 chain",
+            tag="In the MLPerf Inference: Datacenter ledgers, {w} of {a} result rows carry the power flag; NVIDIA, {z} of {n}.",
+            chips="five sets of numbers  ·  frozen evidence  ·  sealed SHA-256 chain",
             cards=[
-                "NVIDIA datacenter result rows with the power flag (MLPerf v5.0, v5.1, v6.0)",
-                "Lenovo result rows with the power flag on B200 in v5.1",
-                "energy of Southern Pashto against English, as printed in Table 1 of the preprint",
-                "of Microsoft's Latin America electricity ({m} MWh) belongs to no location listed in Table 15",
+                "datacenter result rows with the power flag (MLPerf v5.0, v5.1, v6.0)",
+                "NVIDIA result rows with the power flag, same rounds",
+                "energy of Southern Pashto against English (Table 1 of the preprint)",
+                "of Microsoft's Latin America total not accounted for by Table 15 locations",
             ],
             chart_title="PJM capacity auction clearing price (USD per MW-day)",
-            note="PJM Base Residual Auction reports, five delivery years. A ledger records what was submitted, not why or what else was measured.",
+            note="PJM Base Residual Auction reports, five delivery years.",
             rows=("2024/2025", "2025/2026", "2026/2027", "2027/2028", "2028/2029"),
         ),
         "pt-BR": dict(
             title="Alegações de energia da IA, rastreadas",
-            tag="Nos registros do MLPerf Inference: Datacenter, {z} das {n} linhas de resultado da NVIDIA trazem o indicador de potência; a Lenovo tem {l} em B200.",
-            chips="cinco recálculos  ·  cada número um teste  ·  fontes primárias congeladas  ·  cadeia SHA-256 selada",
+            tag="Nos registros do MLPerf Inference: Datacenter, {w} de {a} linhas de resultado trazem o indicador de potência; NVIDIA, {z} de {n}.",
+            chips="cinco conjuntos de números  ·  evidência congelada  ·  cadeia SHA-256 selada",
             cards=[
-                "linhas de resultado de datacenter da NVIDIA com o indicador de potência (MLPerf v5.0, v5.1, v6.0)",
-                "linhas de resultado da Lenovo com o indicador de potência em B200 na v5.1",
-                "de energia do pashto do sul contra o inglês, como impresso na Tabela 1 do preprint",
-                "da eletricidade da Microsoft na América Latina ({m} MWh) não está em nenhum local listado na Tabela 15",
+                "linhas de datacenter com o indicador de potência (MLPerf v5.0, v5.1, v6.0)",
+                "linhas da NVIDIA com o indicador, mesmas rodadas",
+                "energia do pashto do sul contra o inglês (Tabela 1 do preprint)",
+                "do total da Microsoft na América Latina não explicado pelos locais da Tabela 15",
             ],
             chart_title="Preço de liquidação do leilão de capacidade da PJM (USD por MW-dia)",
-            note="Relatórios dos Base Residual Auctions da PJM, cinco anos de entrega. Um registro diz o que foi submetido, não por quê nem o que mais foi medido.",
+            note="Relatórios dos Base Residual Auctions da PJM, cinco anos de entrega.",
             rows=("2024/2025", "2025/2026", "2026/2027", "2027/2028", "2028/2029"),
         ),
         "es": dict(
             title="Afirmaciones de energía de la IA, trazadas",
-            tag="En los registros de MLPerf Inference: Datacenter, {z} de las {n} filas de resultado de NVIDIA traen el indicador de potencia; Lenovo tiene {l} en B200.",
-            chips="cinco recálculos  ·  cada número una prueba  ·  fuentes primarias congeladas  ·  cadena SHA-256 sellada",
+            tag="En los registros de MLPerf Inference: Datacenter, {w} de {a} filas de resultado traen el indicador de potencia; NVIDIA, {z} de {n}.",
+            chips="cinco conjuntos de números  ·  evidencia congelada  ·  cadena SHA-256 sellada",
             cards=[
-                "filas de resultado de datacenter de NVIDIA con el indicador de potencia (MLPerf v5.0, v5.1, v6.0)",
-                "filas de resultado de Lenovo con el indicador de potencia en B200 en la v5.1",
-                "de energía del pastún del sur frente al inglés, como se imprime en la Tabla 1 del preprint",
-                "de la electricidad de Microsoft en América Latina ({m} MWh) fuera de toda ubicación de la Tabla 15",
+                "filas de datacenter con el indicador de potencia (MLPerf v5.0, v5.1, v6.0)",
+                "filas de NVIDIA con el indicador, mismas rondas",
+                "energía del pastún del sur frente al inglés (Tabla 1 del preprint)",
+                "del total de Microsoft en América Latina no explicado por la Tabla 15",
             ],
             chart_title="Precio de cierre de la subasta de capacidad de PJM (USD por MW-día)",
-            note="Informes de las Base Residual Auctions de PJM, cinco años de entrega. Un registro dice lo que se presentó, no por qué ni qué más se midió.",
+            note="Informes de las Base Residual Auctions de PJM, cinco años de entrega.",
             rows=("2024/2025", "2025/2026", "2026/2027", "2027/2028", "2028/2029"),
         ),
         "it": dict(
             title="Le affermazioni sull'energia dell'IA, tracciate",
-            tag="Nei registri di MLPerf Inference: Datacenter, {z} delle {n} righe di risultato NVIDIA riportano l'indicatore di potenza; Lenovo ne ha {l} su B200.",
-            chips="cinque ricalcoli  ·  ogni numero un test  ·  fonti primarie congelate  ·  catena SHA-256 sigillata",
+            tag="Nei registri di MLPerf Inference: Datacenter, {w} righe di risultato su {a} riportano l'indicatore di potenza; NVIDIA, {z} di {n}.",
+            chips="cinque gruppi di numeri  ·  evidenza congelata  ·  catena SHA-256 sigillata",
             cards=[
-                "righe di risultato datacenter NVIDIA con l'indicatore di potenza (MLPerf v5.0, v5.1, v6.0)",
-                "righe di risultato Lenovo con l'indicatore di potenza su B200 nella v5.1",
-                "di energia del pashto meridionale rispetto all'inglese, come stampato nella Tabella 1 del preprint",
-                "dell'elettricità di Microsoft in America Latina ({m} MWh) non è in nessuna sede elencata nella Tabella 15",
+                "righe datacenter con l'indicatore di potenza (MLPerf v5.0, v5.1, v6.0)",
+                "righe NVIDIA con l'indicatore, stessi round",
+                "energia del pashto meridionale rispetto all'inglese (Tabella 1 del preprint)",
+                "del totale di Microsoft in America Latina non spiegato dalla Tabella 15",
             ],
             chart_title="Prezzo di chiusura dell'asta di capacità PJM (USD per MW-giorno)",
-            note="Rapporti delle Base Residual Auction PJM, cinque anni di consegna. Un registro dice cosa è stato presentato, non perché né cos'altro è stato misurato.",
+            note="Rapporti delle Base Residual Auction PJM, cinque anni di consegna.",
             rows=("2024/2025", "2025/2026", "2026/2027", "2027/2028", "2028/2029"),
         ),
         "he": dict(
             title="טענות האנרגיה של הבינה המלאכותית, במעקב",
-            tag="ברישומים של MLPerf Inference: Datacenter, ב-{z} מתוך {n} שורות תוצאה של NVIDIA יש סימון הספק; ל-Lenovo יש {l} על B200.",
-            chips="חמישה חישובים מחדש  ·  כל מספר הוא בדיקה  ·  מקורות ראשוניים קפואים  ·  שרשרת SHA-256 חתומה",
+            tag="ברישומים של MLPerf Inference: Datacenter, {w} מתוך {a} שורות תוצאה נושאות את סימון ההספק; NVIDIA, {z} מתוך {n}.",
+            chips="חמש קבוצות מספרים  ·  ראיות קפואות  ·  שרשרת SHA-256 עם חותם",
             cards=[
-                "שורות תוצאה של NVIDIA למרכזי נתונים עם סימון הספק (MLPerf v5.0, v5.1, v6.0)",
-                "שורות תוצאה של Lenovo עם סימון הספק על B200 בגרסה v5.1",
-                "אנרגיה לפשטו הדרומית מול אנגלית, כפי שמודפס בטבלה 1 של הפרה-פרינט",
-                "מהחשמל של Microsoft באמריקה הלטינית ({m} MWh) אינו שייך לאף מיקום ברשימת טבלה 15",
+                "שורות תוצאה של מרכזי נתונים עם סימון ההספק (v5.0, v5.1, v6.0)",
+                "שורות של NVIDIA עם הסימון, אותם סבבים",
+                "אנרגיה לפשטו הדרומית מול אנגלית (טבלה 1 של הפרה-פרינט)",
+                "מהסך של Microsoft באמריקה הלטינית אינם מוסברים בטבלה 15",
             ],
             chart_title="מחיר הסליקה במכרז הקיבולת של PJM (דולר למגה-וואט ליום)",
-            note="דוחות Base Residual Auction של PJM, חמש שנות אספקה. רישום מציין מה הוגש, לא מדוע ולא מה נמדד בנוסף.",
+            note="דוחות Base Residual Auction של PJM, חמש שנות אספקה.",
             rows=("2024/2025", "2025/2026", "2026/2027", "2027/2028", "2028/2029"),
         ),
     },
     "cards": [
         {
             "value": lambda f, lang: _iso(
-                lang, fmt(f["nvidia_power"], lang, 0) + "/" + fmt(f["nvidia_rows"], lang, 0)
+                lang, fmt(f["all_power"], lang, 0) + "/" + fmt(f["all_rows"], lang, 0)
             ),
             "tone": "acc",
         },
-        {"value": lambda f, lang: _iso(lang, fmt(f["lenovo_rows"], lang, 0)), "tone": "neg"},
+        {
+            "value": lambda f, lang: _iso(
+                lang, fmt(f["nvidia_power"], lang, 0) + "/" + fmt(f["nvidia_rows"], lang, 0)
+            ),
+            "tone": "neg",
+        },
         {"value": lambda f, lang: _iso(lang, fmt(f["pashto_ratio"], lang, 0) + "x"), "tone": "ink"},
         {
             "value": lambda f, lang: _iso(lang, fmt(f["unlocated_pct"], lang, 2) + "%"),

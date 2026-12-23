@@ -27,7 +27,7 @@ byte-identical to the previous version.
    2026-12-22, 15 of the 306 frozen months differed (the 2020 to 2025 variation is 31.72 percent on the frozen series
    and 31.21 percent on the live one). Failing would make the check red for a reason that is not an error in this
    repository. The run lists every revision and prints the effect; it fails if a frozen month disappears. The frozen
-   file is not edited: it is the evidence as retrieved on 2026-09-04.
+   file is not edited: it is the evidence as retrieved on 2026-09-02.
 5. **`run_all.py` verifies the committed seal first and refuses results that differ from the committed file;**
    `--reseal` is the explicit way to publish a new version. Alternative rejected: keeping the old behaviour and
    relying on CI, because running the script alone silently accepted any edit of the data.

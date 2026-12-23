@@ -1,8 +1,8 @@
 # Findings
 
 One section per set: what the article publishes, how this repository derives it,
-and what would move the number. Every value below is asserted in `tests/`; the
-table of claims is `tests/test_article_numbers.py`. A value is either
+and what would move the number. The table of claims,
+31 published claims against the derived values, is `tests/test_article_numbers.py`. A value is either
 *transcribed* from a document, *recomputed* by arithmetic over transcribed
 values, or *counted* over frozen rows; the README table says which.
 
@@ -72,7 +72,7 @@ variation on the frozen and on the live series. On 2026-12-22 the EIA had revise
 15 of the 306 frozen months (January 2025 to June 2026; the largest, April 2025,
 went from 17.55 to 17.20 cents per kWh): the variation is 31.72 percent on the
 frozen series and 31.21 percent on the live one, so "about 32" becomes "about 31"
-when rounded. The frozen file is the evidence as retrieved on 2026-09-04 and is not
+when rounded. The frozen file is the evidence as retrieved on 2026-09-02 and is not
 edited; the article's figure follows it.
 
 ## 4. Microsoft datacenter electricity, by location
@@ -80,8 +80,8 @@ edited; the article's figure follows it.
 **Published.** Table 15 lists 29 locations summing to 15,931,489 MWh, 43 percent
 of the company's electricity. Only one of the 29 is in Latin America -
 Queretaro, at 6,362 MWh - while Table 13 reports 661,556 MWh for the region.
-The subtraction leaves 655,194 MWh, 99.04 percent of the region, in no
-location listed in Table 15.
+The subtraction leaves 655,194 MWh, 99.04 percent of the regional
+total, that the Table 15 locations do not account for.
 
 **Derived.** The 29 rows are summed; the regional figure comes from Table 13 of
 the same document; the share is one division. The two tables do not cover the
@@ -115,6 +115,10 @@ submission IDs and Lenovo's 12 span two; twelve v5.0 rows carry the suite
 `datacenter,edge` and are outside the exact datacenter count. Both filters matter: NVIDIA also
 submits a handful of edge rows - zero, one and two across the three rounds -
 which sit outside the claim and are reported separately, also without power.
+
+**How common the flag is.** Over all submitters, the flag is on 19 of 905 datacenter rows in
+v5.0 (all Fujitsu), 12 of 586 in v5.1 (all Lenovo) and 0 of 465 in v6.0. That is 31 of 1,956 rows and two of the 40
+names in the `submitter` field, so a submitter without the flag is the usual case in these rounds.
 
 **The `_MaxQ` evidence is a directory listing.** Rounds v4.0 and v4.1 predate
 the `summary_results.json` ledger, so the evidence there is the list of system

@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-en-dark.svg">
-  <img alt="In the MLPerf Inference: Datacenter ledgers, 0 of 170 NVIDIA result rows carry the power flag; Lenovo has 12 on B200." src="assets/brand/banner-en-light.svg" width="100%">
+  <img alt="In the MLPerf Inference: Datacenter ledgers, 31 of 1,956 result rows carry the power flag; NVIDIA, 0 of 170." src="assets/brand/banner-en-light.svg" width="100%">
 </picture>
 
 **English** · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [Italiano](README.it.md) · [עברית](README.he.md)
@@ -10,7 +10,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSES/Apache-2.0.txt)
 [![License: CC BY 4.0](https://img.shields.io/badge/prose-CC--BY--4.0-lightgrey.svg)](LICENSES/CC-BY-4.0.txt)
 [![Python](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
-[![tests](https://img.shields.io/badge/tests-published_numbers_asserted-brightgreen.svg)](tests/)
+[![tests](https://img.shields.io/badge/tests-results_table_checked-informational.svg)](tests/)
 [![reproducible](https://img.shields.io/badge/reproducible-SHA--256_chain-brightgreen.svg)](output/hash-chain.md)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18564/badge)](https://www.bestpractices.dev/projects/18564)
 
@@ -20,15 +20,14 @@
 
 > [!IMPORTANT]
 > **Finding.** Across the frozen MLPerf Inference: Datacenter ledgers of rounds v5.0, v5.1 and v6.0,
-> **170 result rows** name NVIDIA as submitter and **none** carries the ledger's power flag
-> (`has_power`). In v5.1 Lenovo has **12 rows with that flag on B200**. These counts describe what
-> the ledgers published; they do not say whether other power measurements were made, nor why a row
-> has or lacks the flag. `_MaxQ` system directories exist in the listings of v4.0 (H100) and v4.1
-> (H200) and in none of the three later rounds; the v4.1 one holds `power/` and `ranging/` sub-folders.
+> **31 of 1,956 result rows** carry the ledger's power flag (`has_power`). They belong to two names in
+> the `submitter` field, Fujitsu and Lenovo. NVIDIA has **170 rows, none with the flag**. In the two
+> rounds before, its listings hold one `_MaxQ` system directory each (H100 in v4.0, H200 in v4.1); in
+> these three, none. That is a directory name, and only the frozen v4.1 listing shows `power/` and `ranging/`. The counts say what was published, not what else was measured, nor why.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-en-dark.svg">
-  <img alt="0 of 170 NVIDIA datacenter result rows with the power flag; 12 Lenovo result rows with the power flag on B200 in v5.1; 179x energy of Southern Pashto against English as printed in Table 1; 99.04% of Microsoft's Latin America electricity belongs to no location listed in Table 15." src="assets/brand/cards-en-light.svg" width="100%">
+  <img alt="31 of 1,956 datacenter result rows with the power flag; 0 of 170 NVIDIA rows with the flag; 179x energy of Southern Pashto against English as printed in Table 1; 99.04% of Microsoft's Latin America total not accounted for by the Table 15 locations." src="assets/brand/cards-en-light.svg" width="100%">
 </picture>
 
 ## The article
@@ -42,13 +41,9 @@ It is also published in English, Spanish, Italian and Hebrew:
 [/energia-it](https://ulissesflores.com/energia-it) ·
 [/energia-he](https://ulissesflores.com/energia-he).
 
-> [!NOTE]
-> This repository went up before the article on purpose: the article's closing paragraph points
-> readers here, so the URL had to exist before the text could cite it.
-
-This repository is the companion to that article. Every figure the article calculates itself lives
-here as code with a test locking the published value. One value is transcribed instead of
-recomputed - the 179x of Table 1 of the Deng et al. preprint - and the table below says which.
+This repository is the companion to that article. The code behind the article's own calculations is here. The results table says which values are
+transcribed, recomputed or counted, and a test checks that each row
+prints the derived numbers in the five languages.
 
 ## What this contributes
 
@@ -57,10 +52,9 @@ recomputed - the 179x of Table 1 of the Deng et al. preprint - and the table bel
    auctions, the variation of the US residential electricity price, Microsoft's per-location
    datacenter electricity against its regional total, and the count of NVIDIA result rows with the
    power flag in the MLPerf Inference: Datacenter ledgers.
-2. **A claim-to-assertion table.** `tests/test_article_numbers.py` holds 31 rows, one per published
-   sentence or figure label, mapping the article's wording to the value this code derives. If the
-   two diverge, the suite goes red. It does not hold the article's text: a later edit of the article
-   is not detected.
+2. **A claim table.** `tests/test_article_numbers.py` holds 31 rows: a published sentence or figure
+   label, the value expected and the value this code derives. The test compares the two values; the
+   wording is a label and is not checked. A later edit of the article is not detected.
 3. **Provenance in two directions.** A SHA-256 chain seals code, tests, frozen evidence and derived
    results; and `fetch_sources.py` goes back to the publishers, re-downloads the eleven sources and
    re-derives part of the frozen evidence from the documents (the list is under
@@ -71,10 +65,10 @@ recomputed - the 179x of Table 1 of the Deng et al. preprint - and the table bel
 | Set | Headline number | Primary source | What is stored here |
 |---|---|---|---|
 | Language-energy divide | 179x between English and Southern Pashto (Table 1, transcribed; Table 5 gives 187.8x for the same pair) | Deng et al., arXiv:2606.21869v1 | five rows of Table 5 and the Table 1 ratio; the companion dataset (CC BY-NC-SA) is absent |
-| PJM capacity auctions | 28.92 -> 269.92 -> 329.17 -> 333.44 -> 325.00 USD/MW-day | PJM Base Residual Auction reports | five prices and a short anchor sentence per report |
+| PJM capacity auctions | 28.92 -> 269.92 -> 329.17 -> 333.44 -> 325.00 USD/MW-day | PJM Base Residual Auction reports | five prices and one text anchor per price |
 | US residential price | +31.7% from the 2020 mean to the 2025 mean | EIA API v2, `electricity/retail-sales` | the series as served (public domain) |
-| Microsoft by location | 655,194 MWh, 99.04% of the Latin America total, not in any Table 15 location | Microsoft 2026 Environmental Data Fact Sheet | the 29 transcribed Table 15 rows and three Table 13 totals |
-| MLPerf power flag | 170 NVIDIA result rows, 0 with the flag | MLCommons `summary_results.json` (v5.0, v5.1, v6.0) | a filtered projection of 1,971 rows (Apache-2.0) |
+| Microsoft by location | 655,194 MWh, 99.04% of the Latin America total, not accounted for by the Table 15 locations | Microsoft 2026 Environmental Data Fact Sheet | the 29 transcribed Table 15 rows and three Table 13 totals |
+| MLPerf power flag | 31 of 1,956 result rows with the flag; NVIDIA, 0 of 170 | MLCommons `summary_results.json` (v5.0, v5.1, v6.0) | a filtered projection of 1,971 rows (Apache-2.0) |
 
 ## Quick start
 
@@ -86,14 +80,14 @@ python make_provenance.py --verify
 python run_all.py
 ```
 
-`--verify` first: it compares the committed files with the committed seal. `run_all.py` repeats that check and stops, writing nothing, if a sealed file changed; it also refuses derived results that differ from the committed `output/results.json`. A new version that changes the evidence runs `python run_all.py --reseal`, which rewrites `output/results.json`, runs the tests and **re-seals** the chain. The CI workflow verifies first and fails on any change of `output/`.
+`--verify` first: it compares the files with the chain recorded in `output/provenance.json`. `run_all.py` repeats that check and stops before rewriting the results or the seal if a sealed file changed; it also refuses derived results that differ from the committed `output/results.json`. A new version that changes a sealed file runs `python run_all.py --reseal`, then puts the new seal in the five READMEs, redoes the recordings and runs `python run_all.py` again. The CI workflow verifies first and fails on a change to the committed files in `output/`.
 
 Expected output:
 
 ```text
 provenance verified: 047d8544bdfa0e14f50672e79ed661117b5a66afc8c01f923ba25723cb2e508f (29 files)
 results written: .../output/results.json (5 conjuntos)
-107 passed
+109 passed
 provenance written: 047d8544bdfa0e14f50672e79ed661117b5a66afc8c01f923ba25723cb2e508f
 ```
 
@@ -134,6 +128,9 @@ python fetch_sources.py
   <img alt="PJM capacity auction clearing price in USD per MW-day: 28.92, 269.92, 329.17, 333.44 and 325.00 for delivery years 2024/2025 to 2028/2029." src="assets/brand/chart-en-light.svg" width="100%">
 </picture>
 
+Over all submitters, the flag is on 19 of 905 rows in v5.0 (Fujitsu), 12 of 586 in
+v5.1 (Lenovo) and 0 of 465 in v6.0, 31 of 1,956 in all. The `submitter` field has 40 distinct names.
+
 Section-by-section reasoning, including what each number would take to move, is in
 [`docs/findings.md`](docs/findings.md).
 
@@ -153,8 +150,7 @@ the arithmetic in `code/`.
   `datacenter,edge` and fall outside the exact datacenter count.
 - `_MaxQ` is a directory name under `closed/NVIDIA/results`; another name could hide a power run.
   Only the v4.1 H200 directory has its `power/` and `ranging/` sub-folders frozen.
-- Microsoft: Table 15 covers owned, operationally controlled datacenters and leaves out locations
-  under 1% of the total; Table 13 is a broader regional total. The 655,194 MWh is what the Table 15
+- Microsoft: Table 15 covers owned, operationally controlled datacenters and leaves out locations that collectively represent less than 1% of the total; Table 13 is a broader regional total. The 655,194 MWh is what the Table 15
   locations do not account for, not proof that no location was published anywhere. Why Brazil is
   absent is not stated by the document.
 - PJM: the 2026/2027 and 2027/2028 reports state that prices cleared at the cap; the 2028/2029 text
@@ -166,8 +162,8 @@ the arithmetic in `code/`.
 - Benchmarks outside MLPerf Inference: Datacenter (Green500, SPECpower, other MLPerf suites) were not
   examined.
 
-**Frozen.** `data/` is what publishers said on a date, not a live feed. Moved reports turn Track 2
-red; an unexpected change of a digest fails the run, while a source marked as drifting by design (the EIA series) is only reported. The Deng companion dataset and
+**Frozen.** `data/` is what publishers said on a date, not a live feed. An unreachable report or an unexpected digest
+turns Track 2 red. So does a missing EIA month or a changed NVIDIA listing; a month the EIA revised is only reported. The Deng companion dataset and
 the paper text are deliberately absent, so the "second cheapest of 122" ordering verifies in Track 2
 only - see [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
 
@@ -184,16 +180,17 @@ One SHA-256 chain over 29 files: the three entry points, `code/`, `tests/`, `dat
 python make_provenance.py --verify
 ```
 
-The seal shows that these files are the ones committed; it does not authenticate who wrote them, when
+The check shows that these files match the recorded chain; it does not authenticate who wrote them, when
 a source was read, or that a value is right. The per-file links are in
 [`output/hash-chain.md`](output/hash-chain.md). The lockfile, the Python version, the documentation,
 the README files, `pyproject.toml` and everything under `assets/` are outside the chain, so the seal
 survives a change of machine.
 
-Track 2 (`fetch_sources.py`) re-derives the MLPerf ledger rows, the NVIDIA system names, the Deng
-Table 5 rows and ranks, the Microsoft Table 15 rows, the PJM prices and the EIA series. It does **not**
-re-check the Deng Table 1 ratio, the Microsoft Table 13 totals, the PJM cap flags or the `power/` and
-`ranging/` directories, and its last line lists them.
+Track 2 (`fetch_sources.py`) re-derives the MLPerf ledger rows, the NVIDIA system names, the energy,
+accuracy and rank of five languages in Table 5 of Deng et al., the electricity of each Microsoft Table 15
+location, the PJM prices and the EIA series. It does **not** re-check the Deng Table 1 ratio, the
+Microsoft Table 13 totals, the country of each location, the PJM cap flags or the `power/` and
+`ranging/` directories.
 
 ## Layout
 
@@ -253,7 +250,7 @@ each source, are in [`NOTICE`](NOTICE); the data taken from other publishers sta
 
 ## References
 
-- Deng et al., *The Language-Energy Divide*, [arXiv:2606.21869v1](https://arxiv.org/abs/2606.21869) (preprint)
+- Deng et al., *The Language-Energy Divide*, [arXiv:2606.21869v1](https://arxiv.org/abs/2606.21869v1) (preprint)
 - MLCommons, [MLPerf Inference: Datacenter](https://mlcommons.org/benchmarks/inference-datacenter/)
 - Microsoft, [2026 Environmental Data Fact Sheet](https://aka.ms/SustainabilityFactsheet2026)
 - PJM Interconnection, [Base Residual Auction reports](https://www.pjm.com/markets-and-operations/rpm)
