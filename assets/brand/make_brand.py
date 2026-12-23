@@ -401,7 +401,7 @@ SPEC = {
         "en": dict(
             title="AI energy claims, traced",
             tag="In the MLPerf Inference: Datacenter ledgers, {w} of {a} result rows carry the power flag; NVIDIA, {z} of {n}.",
-            chips="five recomputations  ·  frozen primary sources  ·  sealed SHA-256 chain",
+            chips="five sets of numbers  ·  frozen primary sources  ·  sealed SHA-256 chain",
             cards=[
                 "datacenter result rows with the power flag (MLPerf v5.0, v5.1, v6.0)",
                 "NVIDIA result rows with the power flag, same rounds",
@@ -415,7 +415,7 @@ SPEC = {
         "pt-BR": dict(
             title="Alegações de energia da IA, rastreadas",
             tag="Nos registros do MLPerf Inference: Datacenter, {w} de {a} linhas de resultado trazem o indicador de potência; NVIDIA, {z} de {n}.",
-            chips="cinco recálculos  ·  fontes primárias congeladas  ·  cadeia SHA-256 selada",
+            chips="cinco conjuntos de números  ·  fontes primárias congeladas  ·  cadeia SHA-256 selada",
             cards=[
                 "linhas de datacenter com o indicador de potência (MLPerf v5.0, v5.1, v6.0)",
                 "linhas da NVIDIA com o indicador, mesmas rodadas",
@@ -429,7 +429,7 @@ SPEC = {
         "es": dict(
             title="Afirmaciones de energía de la IA, trazadas",
             tag="En los registros de MLPerf Inference: Datacenter, {w} de {a} filas de resultado traen el indicador de potencia; NVIDIA, {z} de {n}.",
-            chips="cinco recálculos  ·  fuentes primarias congeladas  ·  cadena SHA-256 sellada",
+            chips="cinco conjuntos de números  ·  fuentes primarias congeladas  ·  cadena SHA-256 sellada",
             cards=[
                 "filas de datacenter con el indicador de potencia (MLPerf v5.0, v5.1, v6.0)",
                 "filas de NVIDIA con el indicador, mismas rondas",
@@ -443,7 +443,7 @@ SPEC = {
         "it": dict(
             title="Le affermazioni sull'energia dell'IA, tracciate",
             tag="Nei registri di MLPerf Inference: Datacenter, {w} righe di risultato su {a} riportano l'indicatore di potenza; NVIDIA, {z} di {n}.",
-            chips="cinque ricalcoli  ·  fonti primarie congelate  ·  catena SHA-256 sigillata",
+            chips="cinque gruppi di numeri  ·  fonti primarie congelate  ·  catena SHA-256 sigillata",
             cards=[
                 "righe datacenter con l'indicatore di potenza (MLPerf v5.0, v5.1, v6.0)",
                 "righe NVIDIA con l'indicatore, stessi round",
@@ -457,7 +457,7 @@ SPEC = {
         "he": dict(
             title="טענות האנרגיה של הבינה המלאכותית, במעקב",
             tag="ברישומים של MLPerf Inference: Datacenter, {w} מתוך {a} שורות תוצאה נושאות את סימון ההספק; NVIDIA, {z} מתוך {n}.",
-            chips="חמישה חישובים מחדש  ·  מקורות ראשוניים קפואים  ·  שרשרת גיבוב SHA-256",
+            chips="חמש קבוצות מספרים  ·  מקורות ראשוניים קפואים  ·  שרשרת SHA-256 עם חותם",
             cards=[
                 "שורות תוצאה של מרכזי נתונים עם סימון ההספק (v5.0, v5.1, v6.0)",
                 "שורות של NVIDIA עם הסימון, אותם סבבים",

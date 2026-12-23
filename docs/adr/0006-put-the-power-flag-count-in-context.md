@@ -11,7 +11,7 @@ SPDX-FileCopyrightText: 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
 ## Context
 
 The README opened with "0 of 170 NVIDIA rows" and Lenovo's 12. Both counts are right, but the frozen ledgers also show
-that 31 of 1,956 datacenter rows carry the flag, from two of the 40 names in the `submitter` field. Without that, the usual case may look like an exception. A blind review also found sentences wider than the checks:
+that 31 of 1,956 datacenter rows carry the flag, from two of the 40 names in the `submitter` field. Without that, the usual case may look like an exception. Some sentences were also wider than the checks:
 
 - The badge, the banner and the text promised a test for each number; changing 187.81 in the READMEs left the tests green.
 - The claim table compares values, not the wording of the article.
@@ -25,6 +25,7 @@ that 31 of 1,956 datacenter rows carry the flag, from two of the 40 names in the
 2. A test reads the results table of the five READMEs and checks that each row prints the derived numbers. Another
    recounts the flag from the frozen rows.
 3. The other sentences say what the checks do.
+4. The change log and the roadmap leave the repository; the ADRs and the git history record the changes.
 
 ## Alternatives
 

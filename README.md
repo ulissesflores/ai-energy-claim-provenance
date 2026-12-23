@@ -43,7 +43,7 @@ It is also published in English, Spanish, Italian and Hebrew:
 
 This repository is the companion to that article. The code behind the article's own calculations is here. The results table says which values are
 transcribed, recomputed or counted, and a test checks that each row
-prints the derived numbers, in the five languages.
+prints the derived numbers in the five languages.
 
 ## What this contributes
 

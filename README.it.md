@@ -44,7 +44,7 @@ pubblicato il 2026-09-04 su [ulissesflores.com/energia](https://ulissesflores.co
 
 Questo repository è il compagno di quell'articolo. Il codice dei calcoli propri dell'articolo è qui. La tabella dei risultati dice quali valori sono
 trascritti, ricalcolati o contati, e un test controlla che ogni riga riporti i
-numeri derivati, nelle cinque lingue.
+numeri derivati nelle cinque lingue.
 
 ## Cosa offre
 
@@ -129,7 +129,7 @@ python fetch_sources.py
   <img alt="Prezzo di chiusura dell'asta di capacità PJM in USD per MW-giorno: 28,92; 269,92; 329,17; 333,44 e 325,00 per gli anni di consegna dal 2024/2025 al 2028/2029." src="assets/brand/chart-it-light.svg" width="100%">
 </picture>
 
-Sommando tutti i nomi del campo `submitter`, l'indicatore compare in 19 righe su 905 nella
+Considerando tutti i nomi del campo `submitter`, l'indicatore compare in 19 righe su 905 nella
 v5.0 (Fujitsu), 12 su 586 nella v5.1 (Lenovo) e 0 su 465 nella v6.0, 31 su 1.956 in tutto. Il campo ha 40
 nomi.
 
