@@ -23,8 +23,7 @@
 > **31 of 1,956 result rows** carry the ledger's power flag (`has_power`). They belong to two names in
 > the `submitter` field, Fujitsu and Lenovo. NVIDIA has **170 rows, none with the flag**. In the two
 > rounds before, its listings hold one `_MaxQ` system directory each (H100 in v4.0, H200 in v4.1); in
-> these three, none. That is a directory name, and only for the v4.1 one does the
-> frozen listing show `power/` and `ranging/`. The counts say what was published, not what else was measured, nor why.
+> these three, none. That is a directory name, and only the frozen v4.1 listing shows `power/` and `ranging/`. The counts say what was published, not what else was measured, nor why.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-en-dark.svg">
@@ -43,8 +42,8 @@ It is also published in English, Spanish, Italian and Hebrew:
 [/energia-he](https://ulissesflores.com/energia-he).
 
 This repository is the companion to that article. The code behind the article's own calculations is here. The results table says which values are
-transcribed, recomputed or counted, and a test compares its numbers with the derived ones in the five
-languages.
+transcribed, recomputed or counted, and a test checks that each row
+prints the derived numbers, in the five languages.
 
 ## What this contributes
 
@@ -81,7 +80,7 @@ python make_provenance.py --verify
 python run_all.py
 ```
 
-`--verify` first: it compares the files with the chain recorded in `output/provenance.json`. `run_all.py` repeats that check and stops before rewriting the results or the seal if a sealed file changed; it also refuses derived results that differ from the committed `output/results.json`. A new version that changes the evidence runs `python run_all.py --reseal`, then puts the new seal in the five READMEs, redoes the recordings and runs `python run_all.py` again. The CI workflow verifies first and fails on a change to the committed files in `output/`.
+`--verify` first: it compares the files with the chain recorded in `output/provenance.json`. `run_all.py` repeats that check and stops before rewriting the results or the seal if a sealed file changed; it also refuses derived results that differ from the committed `output/results.json`. A new version that changes a sealed file runs `python run_all.py --reseal`, then puts the new seal in the five READMEs, redoes the recordings and runs `python run_all.py` again. The CI workflow verifies first and fails on a change to the committed files in `output/`.
 
 Expected output:
 

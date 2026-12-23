@@ -11,8 +11,7 @@ SPDX-FileCopyrightText: 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
 ## Context
 
 The README opened with "0 of 170 NVIDIA rows" and Lenovo's 12. Both counts are right, but the frozen ledgers also show
-that 31 of 1,956 datacenter rows carry the flag, from two of the 40 names in the `submitter` field. Without that, a
-reader takes the usual case for an exception. A blind review also found sentences wider than the checks:
+that 31 of 1,956 datacenter rows carry the flag, from two of the 40 names in the `submitter` field. Without that, the usual case may look like an exception. A blind review also found sentences wider than the checks:
 
 - The badge, the banner and the text promised a test for each number; changing 187.81 in the READMEs left the tests green.
 - The claim table compares values, not the wording of the article.
@@ -23,7 +22,7 @@ reader takes the usual case for an exception. A blind review also found sentence
 
 1. The opening, the banner and the first two cards give the count over all submitters, then NVIDIA's. The `_MaxQ`
    contrast stays, with its limit: a directory name.
-2. A test reads the results table of the five READMEs and compares its numbers with the derived ones. Another
+2. A test reads the results table of the five READMEs and checks that each row prints the derived numbers. Another
    recounts the flag from the frozen rows.
 3. The other sentences say what the checks do.
 

@@ -20,8 +20,7 @@
 
 > [!IMPORTANT]
 > **Achado.** Nos registros congelados do MLPerf Inference: Datacenter das rodadas v5.0, v5.1 e v6.0,
-> **31 de 1.956 linhas de resultado** trazem o indicador de potência do registro (`has_power`). Elas são
-> de dois nomes do campo `submitter`, Fujitsu e Lenovo. A NVIDIA tem **170 linhas, nenhuma com o
+> **31 de 1.956 linhas de resultado** trazem o indicador de potência do registro (`has_power`). O campo `submitter` delas traz dois nomes, Fujitsu e Lenovo. A NVIDIA tem **170 linhas, nenhuma com o
 > indicador**. Nas duas rodadas anteriores, as listagens dela têm um diretório de sistema `_MaxQ` cada
 > (H100 na v4.0, H200 na v4.1); nestas três, nenhum. Isso é um nome de diretório, e só para o da v4.1 a
 > listagem congelada mostra `power/` e `ranging/`. As contagens dizem o que foi publicado, não o que
@@ -44,8 +43,8 @@ Também está publicado em inglês, espanhol, italiano e hebraico:
 [/energia-he](https://ulissesflores.com/energia-he).
 
 Este repositório é o companheiro desse artigo. O código dos cálculos próprios do artigo está aqui. A tabela de resultados diz quais valores são
-transcritos, recalculados ou contados, e um teste compara os números dela com os derivados, nos cinco
-idiomas.
+transcritos, recalculados ou contados, e um teste confere que cada linha traz os
+números derivados, nos cinco idiomas.
 
 ## O que este repositório traz
 
@@ -83,7 +82,7 @@ python make_provenance.py --verify
 python run_all.py
 ```
 
-Primeiro o `--verify`: ele compara os arquivos com a cadeia registrada em `output/provenance.json`. O `run_all.py` repete essa checagem e para antes de regravar os resultados ou o selo se um arquivo selado mudou; também recusa resultados derivados que difiram do `output/results.json` versionado. Uma versão nova que muda a evidência roda `python run_all.py --reseal`, depois põe o selo novo nos cinco READMEs, refaz as gravações e roda `python run_all.py` de novo. O fluxo de CI verifica primeiro e falha diante de uma mudança nos arquivos versionados de `output/`.
+Primeiro o `--verify`: ele compara os arquivos com a cadeia registrada em `output/provenance.json`. O `run_all.py` repete essa checagem e para antes de regravar os resultados ou o selo se um arquivo selado mudou; também recusa resultados derivados que difiram do `output/results.json` versionado. Uma versão nova que muda um arquivo selado roda `python run_all.py --reseal`, depois põe o selo novo nos cinco READMEs, refaz as gravações e roda `python run_all.py` de novo. O fluxo de CI verifica primeiro e falha diante de uma mudança nos arquivos versionados de `output/`.
 
 Saída esperada:
 

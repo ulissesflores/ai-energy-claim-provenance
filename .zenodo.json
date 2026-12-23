@@ -3,7 +3,7 @@
   "version": "0.2.0",
   "upload_type": "software",
   "access_right": "closed",
-  "description": "Companion repository for the article 'O Brasil virou destino de data center e não mede o que eles gastam': the five sets of numbers the article calculates itself (the Deng et al. language-energy divide, five PJM capacity auctions, the US residential electricity price, Microsoft per-location datacenter electricity against its regional total, and the MLPerf Inference power flag), recomputed from their primary sources, with 31 published claims compared by tests, and sealed by one SHA-256 chain.",
+  "description": "Companion repository for the article 'O Brasil virou destino de data center e não mede o que eles gastam': the five sets of numbers the article calculates itself (the Deng et al. language-energy divide, five PJM capacity auctions, the US residential electricity price, Microsoft per-location datacenter electricity against its regional total, and the MLPerf Inference power flag), transcribed, recomputed or counted from their primary sources, with 31 published claims compared by tests, and sealed by one SHA-256 chain.",
   "license": "Apache-2.0",
   "creators": [
     {

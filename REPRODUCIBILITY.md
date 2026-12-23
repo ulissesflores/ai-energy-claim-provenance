@@ -30,7 +30,7 @@ pip install -r requirements.txt
 python run_all.py
 ```
 
-`run_all.py` starts by verifying the committed seal and stops before rewriting the results or the seal if a sealed file changed. It then derives the numbers, refuses them if they differ from the committed `output/results.json`, runs the test suite against the values published in the article, and rebuilds the provenance seal (to the same hash, since nothing changed). A new version that changes the evidence is the one case for `python run_all.py --reseal`, which skips the first two checks and rewrites `output/results.json` and the seal; the new seal then goes into the five READMEs and the recordings. The CI workflow verifies first and fails on a change to the committed files in `output/`:
+`run_all.py` starts by verifying the committed seal and stops before rewriting the results or the seal if a sealed file changed. It then derives the numbers, refuses them if they differ from the committed `output/results.json`, runs the test suite against the values published in the article, and rebuilds the provenance seal (to the same hash, since nothing changed). A new version that changes a sealed file (code, tests or evidence) is the one case for `python run_all.py --reseal`, which skips the first two checks and rewrites `output/results.json` and the seal; the new seal then goes into the five READMEs and the recordings. The CI workflow verifies first and fails on a change to the committed files in `output/`:
 
 ```bash
 python make_provenance.py --verify

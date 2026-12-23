@@ -145,6 +145,9 @@ def test_the_results_table_prints_the_derived_numbers() -> None:
     for lang in FILES:
         rows = dict(re.findall(r"^\| (\d+) \| (.*)$", _text(lang), flags=re.M))
         assert len(rows) == len(expected), lang
+        for k, series in ((6, pjm["prices_usd_mw_day"]), (8, (first, last))):
+            in_order = [f"{v:.2f}" for v in series]
+            assert re.findall(r"\d+\.\d{2}", rows[str(k)])[: len(in_order)] == in_order, (lang, k)
         for k, numbers in expected.items():
             prose, _, code = rows[str(k)].partition("`")
             code = re.sub(r"table_\d", "table", code)

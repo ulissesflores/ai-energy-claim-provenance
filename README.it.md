@@ -20,8 +20,7 @@
 
 > [!IMPORTANT]
 > **Risultato.** Nei registri congelati di MLPerf Inference: Datacenter dei round v5.0, v5.1 e v6.0,
-> **31 righe di risultato su 1.956** riportano l'indicatore di potenza del registro (`has_power`). Sono
-> di due nomi del campo `submitter`, Fujitsu e Lenovo. NVIDIA ha **170 righe, nessuna con
+> **31 righe di risultato su 1.956** riportano l'indicatore di potenza del registro (`has_power`). Il loro campo `submitter` riporta due nomi, Fujitsu e Lenovo. NVIDIA ha **170 righe, nessuna con
 > l'indicatore**. Nei due round precedenti, i suoi elenchi hanno una directory di sistema `_MaxQ`
 > ciascuno (H100 nella v4.0, H200 nella v4.1); in questi tre, nessuna. È un nome di directory, e solo
 > per quella della v4.1 l'elenco congelato mostra `power/` e `ranging/`. I conteggi dicono che cosa
@@ -44,8 +43,8 @@ pubblicato il 2026-09-04 su [ulissesflores.com/energia](https://ulissesflores.co
 [/energia-he](https://ulissesflores.com/energia-he).
 
 Questo repository è il compagno di quell'articolo. Il codice dei calcoli propri dell'articolo è qui. La tabella dei risultati dice quali valori sono
-trascritti, ricalcolati o contati, e un test confronta i suoi numeri con quelli derivati, nelle cinque
-lingue.
+trascritti, ricalcolati o contati, e un test controlla che ogni riga riporti i
+numeri derivati, nelle cinque lingue.
 
 ## Cosa offre
 
@@ -54,8 +53,7 @@ lingue.
    capacità di PJM, la variazione del prezzo residenziale dell'elettricità negli USA, l'elettricità
    dei datacenter di Microsoft per sede rispetto al totale regionale e il conteggio delle righe di
    risultato NVIDIA con l'indicatore di potenza nei registri di MLPerf Inference: Datacenter.
-2. **Una tabella delle affermazioni.** `tests/test_article_numbers.py` ha 31 righe: la frase o
-   etichetta di figura pubblicata, il valore atteso e il valore che questo codice deriva. Il test
+2. **Una tabella delle affermazioni.** `tests/test_article_numbers.py` ha 31 righe: la frase o l'etichetta di figura pubblicata, il valore atteso e il valore che questo codice deriva. Il test
    confronta i due valori; il testo è un'etichetta e non viene controllato. Una modifica successiva
    dell'articolo non viene rilevata.
 3. **Provenienza nei due sensi.** Una catena SHA-256 sigilla codice, test, evidenza congelata e
@@ -83,7 +81,7 @@ python make_provenance.py --verify
 python run_all.py
 ```
 
-Prima `--verify`: confronta i file con la catena registrata in `output/provenance.json`. `run_all.py` ripete quel controllo e si ferma prima di riscrivere i risultati o il sigillo se un file sigillato è cambiato; rifiuta anche risultati derivati che differiscano dall'`output/results.json` versionato. Una versione nuova che cambia l'evidenza esegue `python run_all.py --reseal`, poi mette il sigillo nuovo nei cinque README, rifà le registrazioni ed esegue di nuovo `python run_all.py`. Il flusso di CI verifica prima e fallisce davanti a un cambio nei file versionati di `output/`.
+Prima `--verify`: confronta i file con la catena registrata in `output/provenance.json`. `run_all.py` ripete quel controllo e si ferma prima di riscrivere i risultati o il sigillo se un file sigillato è cambiato; rifiuta anche risultati derivati che differiscano dall'`output/results.json` versionato. Una versione nuova che cambia un file sigillato esegue `python run_all.py --reseal`, poi mette il sigillo nuovo nei cinque README, rifà le registrazioni ed esegue di nuovo `python run_all.py`. Il flusso di CI verifica prima e fallisce davanti a un cambio nei file versionati di `output/`.
 
 Output atteso:
 
@@ -131,7 +129,7 @@ python fetch_sources.py
   <img alt="Prezzo di chiusura dell'asta di capacità PJM in USD per MW-giorno: 28,92; 269,92; 329,17; 333,44 e 325,00 per gli anni di consegna dal 2024/2025 al 2028/2029." src="assets/brand/chart-it-light.svg" width="100%">
 </picture>
 
-Sommando tutti i nomi del campo `submitter`, l'indicatore è su 19 righe su 905 nella
+Sommando tutti i nomi del campo `submitter`, l'indicatore compare in 19 righe su 905 nella
 v5.0 (Fujitsu), 12 su 586 nella v5.1 (Lenovo) e 0 su 465 nella v6.0, 31 su 1.956 in tutto. Il campo ha 40
 nomi.
 
